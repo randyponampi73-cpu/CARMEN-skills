@@ -1,13 +1,13 @@
 ---
 name: serverless-edge-object-storage
-description: "Serverless/edge runtime engineering (Cloudflare Workers, Vercel Edge, AWS Lambda) and secure object storage (S3, R2, GCS) with presigned URLs and CDN caching."
+description: "Serverless/edge runtime engineering (Cloudflare Workers, Vercel Edge, AWS Lambda) and secure object storage (S3, R2, GCS) with presigned URLs and CDN caching. Use when working with serverless, edge runtime, aws lambda, cloudflare workers."
 category: cloud
 version: 1.0.0
 tags: [serverless, edge, s3, r2, gcs, object-storage, cdn]
 frameworks: [cloudflare, aws, gcp]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, web_search, web_fetch, glob_files, run_lint]
 permissions: [READ, WRITE, NETWORK, EXECUTE]
-triggers: ["serverless", "edge runtime", "lambda", "cloudflare workers", "s3", "r2", "gcs", "presigned url", "object storage"]
+triggers: [serverless, edge runtime, aws lambda, cloudflare workers, s3 bucket, cloudflare r2, gcs, presigned url, object storage]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
@@ -43,6 +43,11 @@ Inspect runtime constraints (Web Fetch API vs Node.js APIs), storage bucket conf
 - `edit_file`: Enforce short-lived signed URLs, size/type constraints, and immutable cache-control headers.
 - `run_tests`: Verify upload validation, MIME allowlists, and edge handler compatibility via tests.
 
+- `web_search`: Verify latest official cloud CLI flags and IAM syntax before generating manifests.
+- `web_fetch`: Inspect official provider documentation URLs for breaking changes.
+- `glob_files`: Discover Terraform, Wrangler, Dockerfile, and cloud config files.
+- `run_lint`: Lint scripts and config validation helpers.
+
 ## Best Practices
 - Validate uploaded object metadata server-side before marking attachments active in the database.
 - Set bucket lifecycle rules to purge abandoned multipart uploads and temporary exports.
@@ -67,16 +72,18 @@ Test presigned URL generation parameters, expiry enforcement, and invalid MIME r
 - Presigned URLs enforce short TTL, exact MIME type, and size bounds.
 - Edge functions use Web-standard APIs with lean bundles.
 
+- Run concrete verification: `docker compose config && npm run build`.
+
 ## Checklist
 - [ ] Storage buckets are private by default with tenant-scoped UUID keys.
 - [ ] Presigned URLs enforce short TTL, exact MIME type, and size bounds.
 - [ ] Edge functions use Web-standard APIs with lean bundles.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Check exact IaC/CLI dry-run errors and IAM permission messages before applying changes; never retry destructive cloud commands blindly.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Enforce least-privilege IAM roles, encrypt secrets in managed stores (never commit keys), verify TLS certificates strictly, and require explicit confirmation before production mutations.
 
 ## Examples
 - Implement presigned R2/S3 upload endpoint with MIME and size validation
@@ -88,3 +95,7 @@ export function buildSafeObjectKey(tenantId: string, ext: 'png' | 'webp' | 'pdf'
   return `tenants/${safeTenant}/${crypto.randomUUID()}.${ext}`;
 }
 ```
+
+## When NOT to use
+- Do not use for stateful long-running workers or WebSocket servers (use `/realtime-worker-cron-queue`).
+- Do not use for local SQLite/PostgreSQL schema tuning (use `/postgresql-production-engineering`).

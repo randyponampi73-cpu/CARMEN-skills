@@ -1,16 +1,18 @@
 ---
 name: code-generation
-description: Menghasilkan kode aplikasi modular yang rapi, aman, dan tervalidasi sesuai stack proyek CARMEN.
+description: "Menghasilkan kode aplikasi modular yang rapi, aman, dan tervalidasi sesuai stack proyek CARMEN. Gunakan saat mengerjakan tugas terkait buatkan, generate, scaffold, modul baru."
 category: development
 version: 1.0.0
 tags: [codegen, scaffold, module, typescript, react, vanilla]
-tools: [list_files, read_file, create_directory, write_file, validate_project, build_project]
+tools: [list_files, read_file, create_directory, write_file, validate_project, build_project, glob_files, apply_patch, delete_file, install_dependencies, lsp_diagnostics, run_lint, todo_manage, update_requirement_checklist]
 permissions: [READ, WRITE, EXECUTE]
 triggers: [buatkan, generate, scaffold, modul baru, buat aplikasi]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project, build_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -37,6 +39,15 @@ Gunakan ketika pengguna meminta pembuatan aplikasi baru, penambahan fitur baru d
 - `write_file`: Menulis kode lengkap dan siap dijalankan.
 - `validate_project`: Memastikan integritas `index.html`, `package.json`, dan `schema.sql`.
 - `build_project`: Memverifikasi kompilasi aset/TypeScript.
+
+- `glob_files`: Survey project structure quickly before designing edits.
+- `apply_patch`: Prefer compact targeted patches over rewriting existing files.
+- `delete_file`: Remove obsolete scratch or dead files explicitly when safe and requested.
+- `install_dependencies`: Install missing packages before building or running tests.
+- `lsp_diagnostics`: Validate TypeScript symbols and imports right after edits.
+- `run_lint`: Run ESLint/project linter before claiming completion.
+- `todo_manage`: Track multi-step implementation progress cleanly.
+- `update_requirement_checklist`: Verify every user requirement has concrete evidence.
 
 ## Verification
 - `validate_project` lulus tanpa error dan tanpa placeholder starter.

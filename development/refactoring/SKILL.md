@@ -1,16 +1,18 @@
 ---
 name: refactoring
-description: Merapikan dan memodularisasi kode eksisting secara aman tanpa mengubah perilaku fungsional yang sudah berjalan.
+description: "Merapikan dan memodularisasi kode eksisting secara aman tanpa mengubah perilaku fungsional yang sudah berjalan. Gunakan saat mengerjakan tugas terkait refactor, rapikan, modularisasi, struktur ulang."
 category: development
 version: 1.0.0
 tags: [refactor, modular, cleanup, maintainable, edit]
-tools: [list_files, read_file, search_files, edit_file, write_file, run_tests, build_project, validate_project, rollback_checkpoint]
+tools: [list_files, read_file, search_files, edit_file, write_file, run_tests, build_project, validate_project, rollback_checkpoint, glob_files, apply_patch, delete_file, install_dependencies, lsp_diagnostics, run_lint, todo_manage, update_requirement_checklist]
 permissions: [READ, WRITE, EXECUTE]
 triggers: [refactor, rapikan, modularisasi, struktur ulang, bersihkan kode]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project, run_tests]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -36,6 +38,15 @@ Gunakan saat pengguna meminta perapian struktur modul, ekstraksi komponen/utilit
 - `write_file`: Menempatkan modul hasil ekstraksi.
 - `run_tests`: Memverifikasi perilaku tetap identik.
 - `rollback_checkpoint`: Mengembalikan kondisi pra-giliran bila terjadi kerusakan.
+
+- `glob_files`: Survey project structure quickly before designing edits.
+- `apply_patch`: Prefer compact targeted patches over rewriting existing files.
+- `delete_file`: Remove obsolete scratch or dead files explicitly when safe and requested.
+- `install_dependencies`: Install missing packages before building or running tests.
+- `lsp_diagnostics`: Validate TypeScript symbols and imports right after edits.
+- `run_lint`: Run ESLint/project linter before claiming completion.
+- `todo_manage`: Track multi-step implementation progress cleanly.
+- `update_requirement_checklist`: Verify every user requirement has concrete evidence.
 
 ## Verification
 - Semua referensi import cocok dan `validate_project` / `build_project` lulus.

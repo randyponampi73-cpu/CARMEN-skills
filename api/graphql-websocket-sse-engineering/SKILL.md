@@ -1,11 +1,11 @@
 ---
 name: graphql-websocket-sse-engineering
-description: "Real-time and flexible API engineering covering GraphQL (DataLoader, depth/cost limits), Server-Sent Events (SSE), and WebSockets with heartbeats and backpressure."
+description: "Real-time and flexible API engineering covering GraphQL (DataLoader, depth/cost limits), Server-Sent Events (SSE), and WebSockets with heartbeats and backpressure. Use when working with graphql, websocket, sse, server-sent events."
 category: api
 version: 1.0.0
 tags: [graphql, websocket, sse, streaming, realtime]
 frameworks: [graphql, nodejs, typescript, react]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, lsp_diagnostics, lsp_navigate, apply_patch, background_process, run_lint]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["graphql", "websocket", "sse", "server-sent events", "streaming api", "dataloader"]
 dependencies: []
@@ -42,6 +42,12 @@ Inspect streaming endpoints, reverse proxy config (`Caddyfile`/Nginx), client SS
 - `edit_file`: Enforce depth/rate limits, clean socket teardown, and bounded event buffers.
 - `run_tests`: Execute integration tests covering stream aborts, reconnects, and resource limits.
 
+- `lsp_diagnostics`: Ensure request/response schemas and handler signatures typecheck cleanly.
+- `lsp_navigate`: Trace route registration, middleware chains, and client SDK callers.
+- `apply_patch`: Apply minimal endpoint and contract patches without churning unrelated routes.
+- `background_process`: Run the API server in background during live SSE/WebSocket/webhook smoke tests.
+- `run_lint`: Lint route handlers and validation schemas.
+
 ## Best Practices
 - Use SSE over WebSockets for unidirectional server-to-client streaming (simpler auth, HTTP/2 multiplexing, proxy compatibility).
 - Flush headers immediately (`res.flushHeaders()`) before starting async stream producers.
@@ -66,16 +72,18 @@ Test client disconnect cancellation, malformed frames, and heartbeat cleanup.
 - WebSockets enforce auth, origin checks, heartbeats, and payload size caps.
 - GraphQL enforces depth/complexity caps and per-request DataLoaders.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run test:integration`.
+
 ## Checklist
 - [ ] SSE endpoints disable proxy buffering and abort upstream work on close.
 - [ ] WebSockets enforce auth, origin checks, heartbeats, and payload size caps.
 - [ ] GraphQL enforces depth/complexity caps and per-request DataLoaders.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On 4xx/5xx mismatches or dropped stream connections, inspect exact HTTP status, schema validation payload, CORS/CSRF headers, and server logs before modifying handlers.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Validate and bound all request payloads, enforce auth/tenant checks on every endpoint, verify webhook signatures in constant time, and apply rate limits and idempotency keys on mutating calls.
 
 ## Examples
 - Harden SSE chat streaming endpoint with heartbeat and abort cleanup
@@ -89,3 +97,7 @@ res.flushHeaders();
 const heartbeat = setInterval(() => { if (!res.writableEnded) res.write(': ping\n\n'); }, 15000);
 req.on('close', () => { clearInterval(heartbeat); abortController.abort(); });
 ```
+
+## When NOT to use
+- Do not use for plain request-response REST CRUD APIs (use `/rest-openapi-versioning`).
+- Do not use for background job queues without streaming sockets (use `/realtime-worker-cron-queue`).

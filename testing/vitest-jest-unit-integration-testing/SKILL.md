@@ -1,13 +1,13 @@
 ---
 name: vitest-jest-unit-integration-testing
-description: "Fast, deterministic unit and API integration testing with node:test, Vitest, or Jest using isolated temp databases, pure logic seams, and contract assertions."
+description: "Fast, deterministic unit and API integration testing with node:test, Vitest, or Jest using isolated temp databases, pure logic seams, and contract assertions. Use when working with vitest, jest, unit test, integration test."
 category: testing
 version: 1.0.0
 tags: [vitest, jest, node-test, unit-test, integration-test]
 frameworks: [vitest, nodejs, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, browser_action, verify_browser, background_process, lsp_diagnostics, apply_patch, run_lint]
 permissions: [READ, WRITE, EXECUTE]
-triggers: ["vitest", "jest", "unit test", "integration test", "node:test", "test suite"]
+triggers: [vitest, jest, unit test, integration test, "node:test", test suite]
 dependencies: []
 conflicts: []
 execution_mode: sequential
@@ -17,6 +17,7 @@ provenance_origin: community-inspired
 source_repos: ["obra/superpowers"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Browser E2E tests require Playwright + Chromium installed in the environment."
 ---
 
 ## Purpose
@@ -42,6 +43,13 @@ Inspect `package.json` test scripts and existing `*.test.ts` files to match the 
 - `write_file`: Create deterministic unit and HTTP integration tests covering happy and error paths.
 - `edit_file`: Isolate per-test fixtures, clean up environment overrides in `finally`, and tighten assertions.
 - `run_tests`: Execute full test suites to confirm fast, deterministic, zero-flake passes.
+
+- `browser_action`: Drive real Headless Chromium interactions, screenshots, console, and network assertions.
+- `verify_browser`: Run automated browser verification against live routes.
+- `background_process`: Boot app servers in background while running integration/E2E suites, then stop cleanly.
+- `lsp_diagnostics`: Ensure test suites and mocks strictly match production types.
+- `apply_patch`: Repair or expand test assertions minimally without weakening coverage.
+- `run_lint`: Ensure test code passes lint rules.
 
 ## Best Practices
 - Give every test a descriptive name stating scenario + expected behavior.
@@ -73,10 +81,10 @@ Run both the newly added test file and the full `npm test` suite to verify zero 
 - [ ] Full test suite runs cleanly without hanging processes.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Separate real production regressions from brittle mocks or stale assertions; inspect screenshots/console logs on flaky Playwright tests instead of adding arbitrary sleeps.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Run tests against isolated temporary databases/ports, never weaken or skip assertions to force green builds, and clean up spawned background processes after test runs.
 
 ## Examples
 - Write node:test suite for model identity resolution and URL validation
@@ -93,3 +101,6 @@ test('normalizes aggregated model creator independently of provider', () => {
   assert.equal(id.isAggregated, true);
 });
 ```
+
+## When NOT to use
+- Do not use for full browser UI workflows requiring Chromium (use `/playwright-browser-regression-testing`).

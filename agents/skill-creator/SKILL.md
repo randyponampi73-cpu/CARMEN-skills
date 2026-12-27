@@ -1,16 +1,18 @@
 ---
 name: skill-creator
-description: Membantu merancang dan menulis paket Skill CARMEN baru (SKILL.md + references) sesuai standar Agent Skills dengan pemetaan AGENT_TOOLS valid.
+description: "Membantu merancang dan menulis paket Skill CARMEN baru (SKILL.md + references) sesuai standar Agent Skills dengan pemetaan AGENT_TOOLS valid. Use when working with buat skill, create skill, skill.md baru, skill-creator."
 category: agents
 version: 1.0.0
 tags: [skill, skill-md, agent-skills, template, creator]
-tools: [list_files, read_file, create_directory, write_file, validate_project]
+tools: [list_files, read_file, create_directory, write_file, validate_project, glob_files, apply_patch, update_requirement_checklist]
 permissions: [READ, WRITE]
 triggers: [buat skill, create skill, skill.md baru, skill-creator, authoring skill]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -34,8 +36,14 @@ Gunakan hanya ketika pengguna meminta membuat paket `SKILL.md` baru, merancang s
 - `write_file`: Menulis berkas `SKILL.md` dan referensi terstruktur.
 - `validate_project`: Memastikan tidak ada secret bocor di proyek.
 
+- `glob_files`: Locate SKILL.md manifests and reference files across skill directories.
+- `apply_patch`: Update frontmatter and body sections cleanly without rewriting whole skill packages.
+- `update_requirement_checklist`: Track every specification rule and validation item before completing a skill.
+
 ## Verification
 - Nama folder dan `name` frontmatter cocok persis dalam format kebab-case, deskripsi <= 1024 karakter, dan seluruh 9 bagian wajib terisi.
+
+- Run concrete verification: `npm run typecheck && npm run lint && npm test`.
 
 ## Failure handling
 - Jika tool yang diinginkan belum ada di registri CARMEN, catat kekurangannya secara eksplisit dan gunakan alternatif resmi atau usulkan implementasi tool aman.

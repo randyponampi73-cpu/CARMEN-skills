@@ -1,16 +1,19 @@
 ---
 name: migration-management
-description: Mengelola evolusi skema database PostgreSQL 16+ secara idempoten dengan skrip migrasi naik/turun yang aman.
+description: "Mengelola evolusi skema database PostgreSQL 16+ secara idempoten dengan skrip migrasi naik/turun yang aman. Gunakan saat mengerjakan tugas terkait migrasi, migration, alter table, tambah kolom."
 category: database
 version: 1.0.0
 tags: [migration, schema, ddl, rollback, postgres, postgresql]
-tools: [list_files, read_file, search_files, write_file, edit_file, validate_project, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, validate_project, run_tests, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, WRITE, DATABASE, EXECUTE]
 triggers: [migrasi, migration, alter table, tambah kolom, skema baru]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project, run_tests]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -33,8 +36,16 @@ Gunakan ketika menambah tabel, mengubah constraint, menambah kolom pada skema ek
 - `edit_file` / `write_file`: Menambahkan berkas atau entri migrasi baru.
 - `run_tests`: Menguji penerapan migrasi dan integritas database.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Verification
 - Migrasi baru berjalan idempoten dan test database lulus.
+
+- Jalankan perintah verifikasi nyata: `npm run test:postgres`.
 
 ## Failure handling
 - Jika migrasi mengubah data atau menghapus kolom berisiko destruktif, minta persetujuan eksplisit sebelum menerapkan.

@@ -1,13 +1,13 @@
 ---
 name: cloud-aws-gcp-azure-cloudflare
-description: "Multi-cloud deployment architecture across AWS (ECS/Lambda), GCP (Cloud Run/Cloud SQL), Azure (Container Apps), and Cloudflare (Workers/Pages) with IAM least privilege."
+description: "Multi-cloud deployment architecture across AWS (ECS/Lambda), GCP (Cloud Run/Cloud SQL), Azure (Container Apps), and Cloudflare (Workers/Pages) with IAM least privilege. Use when working with aws, gcp, google cloud, azure."
 category: cloud
 version: 1.0.0
 tags: [aws, gcp, azure, cloudflare, cloud-run, iam]
 frameworks: [docker, cloudflare, gcp, aws]
-tools: [list_files, read_file, search_files, write_file, edit_file]
+tools: [list_files, read_file, search_files, write_file, edit_file, web_search, web_fetch, glob_files, run_lint]
 permissions: [READ, WRITE, DEPLOY]
-triggers: ["aws", "gcp", "google cloud", "cloud run", "azure", "cloudflare", "iam", "cloud architecture"]
+triggers: [aws, gcp, google cloud, azure, cloudflare, iam policy, cloud architecture]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
@@ -42,6 +42,11 @@ Inspect `Dockerfile`, `server.ts`, database config (`DATABASE_URL`), `.env.examp
 - `write_file`: Author least-privilege cloud deployment manifests, `.env.example` docs, or runbooks.
 - `edit_file`: Align container startup, externalized storage config, and cloud health/readiness endpoints.
 
+- `web_search`: Verify latest official cloud CLI flags and IAM syntax before generating manifests.
+- `web_fetch`: Inspect official provider documentation URLs for breaking changes.
+- `glob_files`: Discover Terraform, Wrangler, Dockerfile, and cloud config files.
+- `run_lint`: Lint scripts and config validation helpers.
+
 ## Best Practices
 - Use Workload Identity / OIDC federation in CI/CD instead of static long-lived cloud JSON keys.
 - Separate dev, staging, and production cloud projects/accounts cleanly.
@@ -72,10 +77,10 @@ Verify container builds cleanly and boots with `PORT` and production env variabl
 - [ ] IAM roles follow least privilege with zero wildcard admin grants.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Check exact IaC/CLI dry-run errors and IAM permission messages before applying changes; never retry destructive cloud commands blindly.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Enforce least-privilege IAM roles, encrypt secrets in managed stores (never commit keys), verify TLS certificates strictly, and require explicit confirmation before production mutations.
 
 ## Examples
 - Prepare stateless Cloud Run + Cloud SQL deployment configuration
@@ -90,3 +95,7 @@ env:
     valueFrom:
       secretKeyRef: { name: carmen-db-url, key: latest }
 ```
+
+## When NOT to use
+- Do not use for local-only Docker Compose setups (use `/docker-management`).
+- Do not use solely for Vercel/Netlify static SPA rewrites (use `/vercel-netlify-cloudflare-pages-release`).

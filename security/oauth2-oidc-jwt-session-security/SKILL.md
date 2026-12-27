@@ -1,11 +1,11 @@
 ---
 name: oauth2-oidc-jwt-session-security
-description: "Authentication and session hardening covering OAuth 2.1 + PKCE, OIDC ID token verification, HttpOnly cookie sessions, JWT pitfalls, and key rotation."
+description: "Authentication and session hardening covering OAuth 2.1 + PKCE, OIDC ID token verification, HttpOnly cookie sessions, JWT pitfalls, and key rotation. Use when working with oauth, oauth2, oidc, pkce."
 category: security
 version: 1.0.0
 tags: [oauth2, oidc, jwt, sessions, authentication, security]
 frameworks: [nodejs, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, query_code_index, lsp_navigate, git_action, run_lint, spawn_subagent]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["oauth", "oauth2", "oidc", "pkce", "jwt", "session cookie", "refresh token", "key rotation"]
 dependencies: []
@@ -43,6 +43,12 @@ Inspect auth routes, session middleware, cookie flags, token hashing/signing, an
 - `edit_file`: Upgrade async scrypt hashing, per-account+IP throttling, and strict cookie/CSRF policies.
 - `run_tests`: Run security and auth integration test suites.
 
+- `query_code_index`: Trace untrusted input sources across auth, upload, query, and SSRF sinks.
+- `lsp_navigate`: Follow middleware enforcement and role checks across all route files.
+- `git_action`: Check diffs and history boundaries to ensure no secret files are staged.
+- `run_lint`: Run static checks and security lint rules after hardening.
+- `spawn_subagent`: Run isolated adversarial review checks in a separate context.
+
 ## Best Practices
 - Rotate session IDs immediately upon login or privilege elevation to prevent session fixation.
 - Rate-limit login, registration, and password-reset endpoints per IP and account.
@@ -67,16 +73,18 @@ Test expired session rejection, invalid signature rejection, and cookie security
 - OAuth flows enforce PKCE + verified `state` + exact redirect URI.
 - Passwords use scrypt/argon2id and tokens are stored hashed.
 
+- Run concrete verification: `npm run test:security`.
+
 ## Checklist
 - [ ] Session cookies use `HttpOnly` and appropriate `SameSite`/`Secure` flags.
 - [ ] OAuth flows enforce PKCE + verified `state` + exact redirect URI.
 - [ ] Passwords use scrypt/argon2id and tokens are stored hashed.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- When hardening breaks a legitimate flow, inspect the exact rejected header, token claim, or policy rule — narrow the exception safely instead of disabling the security control.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Preserve sandbox isolation, strict SSRF/CSRF/XSS/SQLi defenses, constant-time secret comparison, fail-closed auth defaults, and redacted logging across every fix.
 
 ## Examples
 - Audit OAuth2 PKCE state validation and redirect URI handling
@@ -87,3 +95,7 @@ const tokenDigest = crypto.createHash('sha256').update(rawSessionToken).digest('
 // Store only tokenDigest in DB; compare cookies by hashing incoming token first
 const session = await db.get('SELECT user_id, expires_at FROM sessions WHERE token = ?', tokenDigest);
 ```
+
+## When NOT to use
+- Do not use for webhook HMAC signature verification (use `/webhook-security-third-party-integrations`).
+- Do not use for frontend visual layout bugs.

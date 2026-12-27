@@ -1,16 +1,19 @@
 ---
 name: deployment-management
-description: Menyiapkan artefak deployment produksi, healthcheck, graceful shutdown, reverse proxy, dan kesiapan Cloud Run / self-hosted.
+description: "Menyiapkan artefak deployment produksi, healthcheck, graceful shutdown, reverse proxy, dan kesiapan Cloud Run / self-hosted. Gunakan saat mengerjakan tugas terkait deploy produksi, deployment, production release, cloud run."
 category: devops
 version: 1.0.0
 tags: [deploy, deployment, cloud-run, vercel, netlify, cloudflare, production]
-tools: [list_files, read_file, write_file, edit_file, build_project, validate_project, run_tests]
+tools: [list_files, read_file, write_file, edit_file, build_project, validate_project, run_tests, inspect_runtime, background_process, glob_files, git_action, check_migrations]
 permissions: [READ, WRITE, EXECUTE, DEPLOY]
-triggers: [deploy, deployment, produksi, production, cloud run, vercel, netlify, healthcheck]
+triggers: [deploy produksi, deployment, production release, cloud run, healthcheck, self-hosted deploy]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [build_project, validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires Docker/Compose or reverse-proxy CLI when executing live container/proxy checks."
 ---
 
 ## Purpose
@@ -33,9 +36,17 @@ Gunakan ketika menyiapkan konfigurasi rilis ke Cloud Run, VPS (Caddy/Nginx + Doc
 - `write_file` / `edit_file`: Menyusun atau memperbarui konfigurasi rilis.
 - `build_project` / `validate_project`: Memastikan artefak build siap dideploy tanpa error maupun secret bocor.
 
+- `inspect_runtime`: Inspect active container/sandbox isolation, ports, and installed binaries.
+- `background_process`: Start healthcheck/preview processes and verify graceful shutdown.
+- `glob_files`: Find Dockerfiles, compose manifests, CI workflows, and reverse-proxy configs.
+- `git_action`: Inspect repository state and commit/diff hygiene before release steps.
+- `check_migrations`: Verify database migration safety prior to deployment.
+
 ## Verification
 - `build_project` dan `validate_project` lulus.
 - Kesiapan deployment live dilaporkan jujur sesuai ketersediaan target/token rilis (jangan mengklaim rilis berhasil tanpa bukti nyata).
+
+- Jalankan perintah verifikasi nyata: `docker compose config`.
 
 ## Failure handling
 - Jika platform cloud tidak tersedia di lingkungan lokal, verifikasi artefak konfigurasinya lalu tandai deployment live sebagai NOT VERIFIED.

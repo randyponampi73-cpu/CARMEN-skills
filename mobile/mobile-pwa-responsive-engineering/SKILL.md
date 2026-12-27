@@ -1,11 +1,11 @@
 ---
 name: mobile-pwa-responsive-engineering
-description: "Mobile-first responsive web apps and Progressive Web Apps (PWA): Web App Manifest, Service Worker caching, offline resilience, safe-area insets, and touch ergonomics."
+description: "Mobile-first responsive web apps and Progressive Web Apps (PWA): Web App Manifest, Service Worker caching, offline resilience, safe-area insets, and touch ergonomics. Use when working with pwa, progressive web app, service worker, offline."
 category: mobile
 version: 1.0.0
 tags: [pwa, mobile-web, responsive, service-worker, offline]
 frameworks: [pwa, react, tailwind, vite]
-tools: [list_files, read_file, search_files, write_file, edit_file, build_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, build_project, browser_action, verify_browser, inspect_runtime, run_lint]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["pwa", "progressive web app", "service worker", "offline", "mobile responsive", "touch", "safe-area"]
 dependencies: []
@@ -43,6 +43,11 @@ Read `index.html`, `public/manifest.*`, CSS safe-area helpers, and responsive na
 - `edit_file`: Fix responsive grid breakpoints, safe-area spacing, and offline fallback states.
 - `build_project`: Verify production Vite build and asset paths compile cleanly.
 
+- `browser_action`: Inspect mobile viewports (375px/390px), touch targets, overflow, and console errors.
+- `verify_browser`: Confirm rendered mobile/PWA views load cleanly without runtime errors.
+- `inspect_runtime`: Check honestly whether native APK/EAS toolchains are installed.
+- `run_lint`: Check TypeScript/React lint rules across mobile components.
+
 ## Best Practices
 - Use `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` on sticky headers and bottom drawers.
 - Keep input font-size >= 16px on iOS mobile forms where appropriate to prevent unwanted Safari auto-zoom.
@@ -73,10 +78,10 @@ Verify 390x844 mobile viewport in Playwright with zero horizontal scroll (`scrol
 - [ ] Safe-area insets and `100dvh` prevent mobile bottom-bar clipping.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On viewport overflow, service worker cache staleness, or native bridge failures, capture exact console errors and computed layout metrics at 375px/390px before editing.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Validate WebView/deep-link origins, never store plaintext tokens in insecure storage, and state honestly when native APK/iOS build toolchains are unavailable.
 
 ## Examples
 - Convert React Vite app into offline-capable PWA with safe SW caching
@@ -89,3 +94,6 @@ Verify 390x844 mobile viewport in Playwright with zero horizontal scroll (`scrol
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 ```
+
+## When NOT to use
+- Do not use for native Expo builds (use `/expo-react-native-engineering`) or Capacitor plugin security (use `/capacitor-mobile-security-performance`).

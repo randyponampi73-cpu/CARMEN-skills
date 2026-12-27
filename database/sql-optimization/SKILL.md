@@ -1,16 +1,19 @@
 ---
 name: sql-optimization
-description: Mengoptimalkan query SQL lambat, menghilangkan pola N+1, menambahkan indeks tepat sasaran, dan memastikan parameterized query.
+description: "Mengoptimalkan query SQL lambat, menghilangkan pola N+1, menambahkan indeks tepat sasaran, dan memastikan parameterized query. Use when working with query lambat, optimasi sql, indeks sql, index tuning."
 category: database
 version: 1.0.0
 tags: [sql, index, optimization, query, performance]
-tools: [search_files, read_file, edit_file, validate_project, run_tests]
+tools: [search_files, read_file, edit_file, validate_project, run_tests, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, WRITE, DATABASE, EXECUTE]
-triggers: [query lambat, optimasi sql, indeks, index, n+1, sql optimization]
+triggers: [query lambat, optimasi sql, indeks sql, index tuning, n+1 query, sql optimization]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project, run_tests]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -34,8 +37,16 @@ Gunakan saat endpoint daftar/laporan lambat, ditemukan query di dalam loop, atau
 - `edit_file`: Menambahkan indeks ke `schema.sql` dan menyederhanakan query.
 - `validate_project` / `run_tests`: Membuktikan query dan skema bekerja benar.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Verification
 - Semua query tetap terparameterisasi dan `validate_project` / `run_tests` lulus.
+
+- Run concrete verification: `npm run test:postgres`.
 
 ## Failure handling
 - Jika indeks gagal dibuat karena kolom belum ada, periksa skema tabel dan sesuaikan nama kolom.

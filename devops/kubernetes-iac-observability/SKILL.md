@@ -1,11 +1,11 @@
 ---
 name: kubernetes-iac-observability
-description: "Kubernetes manifests (liveness/readiness probes, resource requests/limits, securityContext), Terraform/IaC modularization, and OpenTelemetry structured observability."
+description: "Kubernetes manifests (liveness/readiness probes, resource requests/limits, securityContext), Terraform/IaC modularization, and OpenTelemetry structured observability. Use when working with kubernetes, k8s, helm, terraform."
 category: devops
 version: 1.0.0
 tags: [kubernetes, k8s, terraform, iac, observability, opentelemetry]
 frameworks: [docker, kubernetes, terraform]
-tools: [list_files, read_file, search_files, write_file, edit_file, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, validate_project, inspect_runtime, background_process, glob_files, git_action, check_migrations]
 permissions: [READ, WRITE, DEPLOY]
 triggers: ["kubernetes", "k8s", "helm", "terraform", "iac", "opentelemetry", "observability", "prometheus"]
 dependencies: []
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires Docker/Compose or reverse-proxy CLI when executing live container/proxy checks."
 ---
 
 ## Purpose
@@ -42,6 +43,12 @@ Inspect `Dockerfile`, `docker-compose.yml`, existing manifests, `/api/health` en
 - `write_file`: Create hardened deployment manifests, liveness/readiness probes, or observability configs.
 - `edit_file`: Enforce non-root security contexts, resource requests/limits, and request-ID logging.
 - `validate_project`: Validate manifest structure and project integrity.
+
+- `inspect_runtime`: Inspect active container/sandbox isolation, ports, and installed binaries.
+- `background_process`: Start healthcheck/preview processes and verify graceful shutdown.
+- `glob_files`: Find Dockerfiles, compose manifests, CI workflows, and reverse-proxy configs.
+- `git_action`: Inspect repository state and commit/diff hygiene before release steps.
+- `check_migrations`: Verify database migration safety prior to deployment.
 
 ## Best Practices
 - Pin container image tags/digests instead of mutable `:latest`.
@@ -73,10 +80,10 @@ Validate manifests with dry-run schema checks and test health endpoints locally.
 - [ ] No hardcoded secrets in manifests or IaC modules.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Read exact container build logs, healthcheck stderr, and proxy config test output (`caddy validate`, `nginx -t`, `docker compose config`) before changing runtime configs.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Run containers as non-root where possible, keep secrets out of Docker layers and git commits, restrict exposed ports, and preserve TLS + trusted-proxy hardening.
 
 ## Examples
 - Create hardened Kubernetes Deployment and HPA for Node.js app
@@ -94,3 +101,7 @@ readinessProbe:
   initialDelaySeconds: 5
   periodSeconds: 10
 ```
+
+## When NOT to use
+- Do not use for simple single-host Docker Compose deployments (use `/docker-management`).
+- Do not use for frontend unit testing (use `/vitest-jest-unit-integration-testing`).

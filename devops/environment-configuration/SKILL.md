@@ -1,16 +1,19 @@
 ---
 name: environment-configuration
-description: Mengelola definisi variabel lingkungan (.env.example), pemisahan rahasia client vs server, dan validasi konfigurasi saat startup.
+description: "Mengelola definisi variabel lingkungan (.env.example), pemisahan rahasia client vs server, dan validasi konfigurasi saat startup."
 category: devops
 version: 1.0.0
 tags: [env, configuration, secrets, env-example, config]
-tools: [list_files, search_files, read_file, write_file, edit_file, validate_project]
+tools: [list_files, search_files, read_file, write_file, edit_file, validate_project, inspect_runtime, background_process, glob_files, git_action, check_migrations]
 permissions: [READ, WRITE]
 triggers: [env, environment, variabel lingkungan, env.example, konfigurasi, config]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires Docker/Compose or reverse-proxy CLI when executing live container/proxy checks."
 ---
 
 ## Purpose
@@ -34,8 +37,16 @@ Gunakan saat menambah variabel environment baru, memperbaiki kegagalan startup a
 - `write_file` / `edit_file`: Menyinkronkan `.env.example` dan guard konfigurasi.
 - `validate_project`: Memastikan tidak ada secret bocor.
 
+- `inspect_runtime`: Inspect active container/sandbox isolation, ports, and installed binaries.
+- `background_process`: Start healthcheck/preview processes and verify graceful shutdown.
+- `glob_files`: Find Dockerfiles, compose manifests, CI workflows, and reverse-proxy configs.
+- `git_action`: Inspect repository state and commit/diff hygiene before release steps.
+- `check_migrations`: Verify database migration safety prior to deployment.
+
 ## Verification
 - Semua env var backend terdokumentasi di `.env.example` tanpa nilai rahasia dan `validate_project` lulus.
+
+- Jalankan perintah verifikasi nyata: `docker compose config`.
 
 ## Failure handling
 - Jika file `.env` asli ditemukan di workspace kode proyek, jangan pernah membocorkan nilainya dan peringatkan pengguna untuk memindahkannya ke secret manager.

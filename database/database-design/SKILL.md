@@ -1,16 +1,19 @@
 ---
 name: database-design
-description: Merancang skema relasional PostgreSQL 16+ (schema.sql), tipe data, foreign key, constraint, dan indeks yang bersih dan aman.
+description: "Merancang skema relasional PostgreSQL 16+ (schema.sql), tipe data, foreign key, constraint, dan indeks yang bersih dan aman. Gunakan saat mengerjakan tugas terkait database, schema.sql, desain tabel, relasi tabel."
 category: database
 version: 1.0.0
 tags: [database, schema, postgres, postgresql, sql, modeling]
-tools: [list_files, read_file, write_file, edit_file, validate_project, run_command]
+tools: [list_files, read_file, write_file, edit_file, validate_project, run_command, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, WRITE, DATABASE, EXECUTE]
-triggers: [database, schema, schema.sql, desain tabel, relasi, rdbms, postgres, postgresql]
+triggers: [database, schema.sql, desain tabel, relasi tabel, rdbms, normalisasi, foreign key schema]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -33,8 +36,16 @@ Gunakan ketika memulai proyek berfitur data persisten, menambah tabel baru, atau
 - `write_file` / `edit_file`: Memperbarui `schema.sql`.
 - `validate_project`: Otomatis menyinkronkan dan memvalidasi `schema.sql` pada PostgreSQL 16+ tenant schema proyek.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Verification
 - `validate_project` menyatakan `schema.sql` tersinkronisasi pada PostgreSQL 16+ tanpa error sintaks atau directive terlarang.
+
+- Jalankan perintah verifikasi nyata: `npm run test:postgres`.
 
 ## Failure handling
 - Jika sinkronisasi PostgreSQL gagal, baca pesan error SQL dan perbaiki urutan tabel (induk sebelum anak) atau tipe kolom.

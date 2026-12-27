@@ -1,13 +1,13 @@
 ---
 name: owasp-ssrf-csrf-xss-sqli-defense
-description: "Comprehensive OWASP Top 10 defense-in-depth covering SQLi parameterization, XSS/CSP, CSRF origin validation, DNS-pinned SSRF protection, and path traversal."
+description: "Comprehensive OWASP Top 10 defense-in-depth covering SQLi parameterization, XSS/CSP, CSRF origin validation, DNS-pinned SSRF protection, and path traversal. Use when working with owasp defense, ssrf protection, csrf token, xss prevention."
 category: security
 version: 1.0.0
 tags: [owasp, ssrf, csrf, xss, sqli, path-traversal]
 frameworks: [nodejs, react, postgresql, sqlite]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, query_code_index, lsp_navigate, git_action, run_lint, spawn_subagent]
 permissions: [READ, WRITE, EXECUTE]
-triggers: ["owasp", "ssrf", "csrf", "xss", "sqli", "sql injection", "path traversal", "csp"]
+triggers: [owasp defense, ssrf protection, csrf token, xss prevention, sqli prevention, path traversal, csp header]
 dependencies: []
 conflicts: []
 execution_mode: sequential
@@ -43,6 +43,12 @@ Inspect `server/security.ts`, HTTP routes, DB queries, outbound fetch helpers, a
 - `edit_file`: Patch injection sinks, enforce allowlists, and escape untrusted HTML/script boundaries.
 - `run_tests`: Execute `security.test.ts` and `security.adversarial.test.ts` suites.
 
+- `query_code_index`: Trace untrusted input sources across auth, upload, query, and SSRF sinks.
+- `lsp_navigate`: Follow middleware enforcement and role checks across all route files.
+- `git_action`: Check diffs and history boundaries to ensure no secret files are staged.
+- `run_lint`: Run static checks and security lint rules after hardening.
+- `spawn_subagent`: Run isolated adversarial review checks in a separate context.
+
 ## Best Practices
 - Centralize security primitives (`safeOutboundFetch`, `normalizeProjectPath`, `scrubSecrets`) and require all routes to use them.
 - Add regression tests with real adversarial payloads for every fixed vulnerability.
@@ -73,10 +79,10 @@ Run adversarial unit tests for SQLi, XSS URLs, SSRF private IPs, CSRF cross-orig
 - [ ] Path normalization prevents `../` escapes.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- When hardening breaks a legitimate flow, inspect the exact rejected header, token claim, or policy rule — narrow the exception safely instead of disabling the security control.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Preserve sandbox isolation, strict SSRF/CSRF/XSS/SQLi defenses, constant-time secret comparison, fail-closed auth defaults, and redacted logging across every fix.
 
 ## Examples
 - Audit Express routes for SSRF, CSRF, and path traversal
@@ -88,3 +94,6 @@ if (resolved !== rootDir && !resolved.startsWith(rootDir + path.sep)) {
   throw new Error('Path traversal blocked');
 }
 ```
+
+## When NOT to use
+- Do not use solely for secret scanning in git history (use `/secret-detection`) or npm package audit (use `/dependency-audit`).

@@ -1,16 +1,18 @@
 ---
 name: fullstack-development
-description: Mengorkestrasi pengembangan end-to-end antara frontend UI, backend API, skema PostgreSQL 16+, dan validasi runtime dalam CARMEN.
+description: "Mengorkestrasi pengembangan end-to-end antara frontend UI, backend API, skema PostgreSQL 16+, dan validasi runtime dalam CARMEN. Gunakan saat mengerjakan tugas terkait fullstack, full-stack, aplikasi lengkap, crud."
 category: development
 version: 1.0.0
 tags: [fullstack, postgresql, schema, api, ui, end-to-end]
-tools: [list_files, read_file, write_file, edit_file, inspect_dependencies, validate_project, build_project, run_tests, read_logs]
+tools: [list_files, read_file, write_file, edit_file, inspect_dependencies, validate_project, build_project, run_tests, read_logs, glob_files, apply_patch, delete_file, install_dependencies, lsp_diagnostics, run_lint, todo_manage, update_requirement_checklist]
 permissions: [READ, WRITE, EXECUTE, DATABASE]
 triggers: [fullstack, full-stack, aplikasi lengkap, crud, schema dan ui]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project, build_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -34,6 +36,15 @@ Gunakan untuk membangun atau memperluas aplikasi bisnis penuh (POS, inventaris, 
 - `validate_project`: Memverifikasi sinkronisasi PostgreSQL 16+, `index.html`, dan kebersihan secret.
 - `build_project` / `run_tests`: Memverifikasi kompilasi dan uji logika.
 - `read_logs`: Memastikan preview backend bebas error runtime.
+
+- `glob_files`: Survey project structure quickly before designing edits.
+- `apply_patch`: Prefer compact targeted patches over rewriting existing files.
+- `delete_file`: Remove obsolete scratch or dead files explicitly when safe and requested.
+- `install_dependencies`: Install missing packages before building or running tests.
+- `lsp_diagnostics`: Validate TypeScript symbols and imports right after edits.
+- `run_lint`: Run ESLint/project linter before claiming completion.
+- `todo_manage`: Track multi-step implementation progress cleanly.
+- `update_requirement_checklist`: Verify every user requirement has concrete evidence.
 
 ## Verification
 - Nama tabel dan kolom di frontend/API identik 100% dengan `schema.sql`.

@@ -1,11 +1,11 @@
 ---
 name: mongodb-nosql-modeling
-description: "MongoDB document schema design (embed vs reference), compound indexes, aggregation pipelines, JSON schema validation, and operator injection prevention."
+description: "MongoDB document schema design (embed vs reference), compound indexes, aggregation pipelines, JSON schema validation, and operator injection prevention. Use when working with mongodb, mongoose, nosql, aggregation pipeline."
 category: database
 version: 1.0.0
 tags: [mongodb, nosql, aggregation, indexes, document-db]
 frameworks: [mongodb, nodejs]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, WRITE, DATABASE, EXECUTE]
 triggers: ["mongodb", "mongoose", "nosql", "aggregation pipeline", "document schema"]
 dependencies: []
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -43,6 +44,12 @@ Read existing Mongoose/MongoDB models, query services, and index initialization 
 - `edit_file`: Sanitize filter inputs, add compound indexes, and bound pagination/projection fields.
 - `run_tests`: Run repository and injection-defense tests against collection query helpers.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Best Practices
 - Always coerce expected scalar query params to primitive `String`/`Number` before passing to `.find()`.
 - Use `.lean()` in Mongoose read paths when full document hydration is unnecessary.
@@ -67,16 +74,18 @@ Test NoSQL operator injection payloads (`{"$ne": null}`) are rejected with 400.
 - Compound indexes match ESR query patterns.
 - Sensitive fields excluded via explicit projections.
 
+- Run concrete verification: `npm run test:postgres`.
+
 ## Checklist
 - [ ] No raw request objects passed directly into MongoDB filters.
 - [ ] Compound indexes match ESR query patterns.
 - [ ] Sensitive fields excluded via explicit projections.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On migration or constraint errors, capture the exact SQLSTATE code, lock wait, or plan node via `query_database`; roll back failed transactions cleanly and fix migrations additively.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Never run destructive `DROP`/`TRUNCATE` against populated tables without explicit backup/approval, enforce tenant schema/RLS isolation, and block SQL injection with parameterized queries only.
 
 ## Examples
 - Refactor unbounded embedded comments array into indexed collection
@@ -87,3 +96,7 @@ const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowe
 if (!email) return res.status(400).json({ error: 'Invalid email' });
 const user = await usersCollection.findOne({ email }, { projection: { passwordHash: 0 } });
 ```
+
+## When NOT to use
+- Do not use for relational PostgreSQL/SQLite schemas (use `/database-design` or `/postgresql-production-engineering`).
+- Do not use for Redis TTL/rate-limiter design (use `/redis-caching-rate-limiting`).

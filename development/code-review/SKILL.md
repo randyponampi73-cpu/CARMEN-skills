@@ -1,16 +1,18 @@
 ---
 name: code-review
-description: Meninjau kualitas kode, kebenaran logika, tepi kasus, dan kepatuhan standar arsitektur sebelum perubahan dirilis.
+description: "Meninjau kualitas kode, kebenaran logika, tepi kasus, dan kepatuhan standar arsitektur sebelum perubahan dirilis. Gunakan saat mengerjakan tugas terkait review, tinjau, periksa kode, audit kode."
 category: development
 version: 1.0.0
 tags: [review, quality, maintainability, bugs, typescript]
-tools: [list_files, read_file, search_files, workspace_diff, validate_project, run_tests]
+tools: [list_files, read_file, search_files, workspace_diff, validate_project, run_tests, glob_files, apply_patch, delete_file, install_dependencies, lsp_diagnostics, run_lint, todo_manage, update_requirement_checklist]
 permissions: [READ, EXECUTE]
 triggers: [review, tinjau, periksa kode, audit kode, code review]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -36,6 +38,15 @@ Gunakan ketika pengguna meminta peninjauan perubahan, inspeksi kualitas kode mod
 - `search_files`: Melacak seluruh pemanggil fungsi dan kontrak terkait.
 - `validate_project`: Memverifikasi integritas umum proyek.
 - `run_tests`: Memastikan regresi teruji.
+
+- `glob_files`: Survey project structure quickly before designing edits.
+- `apply_patch`: Prefer compact targeted patches over rewriting existing files.
+- `delete_file`: Remove obsolete scratch or dead files explicitly when safe and requested.
+- `install_dependencies`: Install missing packages before building or running tests.
+- `lsp_diagnostics`: Validate TypeScript symbols and imports right after edits.
+- `run_lint`: Run ESLint/project linter before claiming completion.
+- `todo_manage`: Track multi-step implementation progress cleanly.
+- `update_requirement_checklist`: Verify every user requirement has concrete evidence.
 
 ## Verification
 - Setiap temuan menyertakan referensi path file dan nomor baris atau blok kode aktual.

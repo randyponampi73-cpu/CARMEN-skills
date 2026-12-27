@@ -1,16 +1,19 @@
 ---
 name: data-integrity-audit
-description: Mengaudit konsistensi relasi data, constraint NOT NULL/UNIQUE/FOREIGN KEY, isolasi tenant, serta transaksi atomik database.
+description: "Mengaudit konsistensi relasi data, constraint NOT NULL/UNIQUE/FOREIGN KEY, isolasi tenant, serta transaksi atomik database. Use when working with integritas data, data integrity, foreign key, orphan."
 category: database
 version: 1.0.0
 tags: [integrity, constraints, foreign-key, transaction, audit, database]
-tools: [list_files, search_files, read_file, validate_project, run_tests]
+tools: [list_files, search_files, read_file, validate_project, run_tests, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, DATABASE, EXECUTE]
 triggers: [integritas data, data integrity, foreign key, orphan, constraint, transaksi]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -33,8 +36,16 @@ Gunakan saat melakukan peninjauan keamanan/keandalan lapisan database atau menye
 - `search_files`: Menemukan operasi `INSERT`/`UPDATE`/`DELETE` tanpa transaksi atau filter kepemilikan.
 - `validate_project`: Memvalidasi skema terhadap PostgreSQL 16+ tenant schema.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Verification
 - Laporan memuat temuan berbasis file:baris dan rekomendasi transaksi atau constraint yang terukur.
+
+- Run concrete verification: `npm run test:postgres`.
 
 ## Failure handling
 - Jika pengujian database eksternal tidak tersedia di lingkungan, tandai integrasi live tersebut sebagai NOT VERIFIED.

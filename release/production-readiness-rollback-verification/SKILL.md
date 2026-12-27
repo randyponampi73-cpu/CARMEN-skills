@@ -1,11 +1,11 @@
 ---
 name: production-readiness-rollback-verification
-description: "Pre-release verification gates, database migration safety, smoke checks, zero-downtime promotion, and rapid rollback runbooks."
+description: "Pre-release verification gates, database migration safety, smoke checks, zero-downtime promotion, and rapid rollback runbooks. Use when working with production readiness, go-live, release checklist, rollback plan."
 category: release
 version: 1.0.0
 tags: [production-readiness, rollback, smoke-test, release-gate, sre]
 frameworks: [nodejs, docker, postgresql]
-tools: [list_files, read_file, search_files, run_tests, build_project, validate_project, read_logs]
+tools: [list_files, read_file, search_files, run_tests, build_project, validate_project, read_logs, git_action, check_migrations, verify_browser, update_requirement_checklist]
 permissions: [READ, EXECUTE, DEPLOY]
 triggers: ["production readiness", "go-live", "release checklist", "rollback plan", "smoke verification", "zero-downtime"]
 dependencies: []
@@ -44,6 +44,11 @@ Inspect CI workflows, DB migrations, health endpoints, test results, security au
 - `validate_project`: Run final structural and secret-leak validation across workspace files.
 - `read_logs`: Inspect server startup, health check, and test logs for warnings or unhandled errors.
 
+- `git_action`: Check clean working tree, diff stat, and release tag readiness.
+- `check_migrations`: Confirm migrations are backward-compatible and rollback-ready.
+- `verify_browser`: Smoke-check production/preview build in a real browser.
+- `update_requirement_checklist`: Ensure every release gate item has verifiable output evidence.
+
 ## Best Practices
 - Never mark a stage verified without live command or runtime evidence.
 - Keep release diffs focused and reversible.
@@ -74,10 +79,10 @@ Run full quality gate suite (`typecheck`, `lint`, `test`, `build`) plus live bro
 - [ ] Health probes, env vars, and security audit verified.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- If any pre-release gate, migration dry-run, or live smoke check fails, halt promotion immediately, record exact failing output, and execute the documented rollback path.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Verify clean working tree with zero leaked `.env`/credentials, confirm backward-compatible DB migrations, and never push/deploy/release without explicit user approval.
 
 ## Examples
 - Run full pre-release readiness verification and produce sign-off report
@@ -86,3 +91,7 @@ Run full quality gate suite (`typecheck`, `lint`, `test`, `build`) plus live bro
 ```bash
 npm run typecheck && npm run lint && npm test && npm run build
 ```
+
+## When NOT to use
+- Do not use for early exploratory prototypes before features work.
+- Do not use solely for writing new unit tests (use `/test-generation`).

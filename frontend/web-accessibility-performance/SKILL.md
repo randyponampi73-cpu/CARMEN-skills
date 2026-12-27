@@ -1,11 +1,11 @@
 ---
 name: web-accessibility-performance
-description: "WCAG 2.2 AA accessibility compliance, semantic landmarks, keyboard navigation, ARIA correctness, and Core Web Vitals (LCP, INP, CLS) optimization."
+description: "WCAG 2.2 AA accessibility compliance, semantic landmarks, keyboard navigation, ARIA correctness, and Core Web Vitals (LCP, INP, CLS) optimization. Use when working with accessibility, a11y, wcag, aria."
 category: frontend
 version: 1.0.0
 tags: [accessibility, a11y, wcag, performance, core-web-vitals]
 frameworks: [react, nextjs, vite, tailwind]
-tools: [list_files, read_file, search_files, edit_file, build_project, run_tests]
+tools: [list_files, read_file, search_files, edit_file, build_project, run_tests, browser_action, verify_browser, lsp_diagnostics, apply_patch, run_lint, background_process]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["accessibility", "a11y", "wcag", "aria", "keyboard navigation", "core web vitals", "lcp", "cls", "bundle size"]
 dependencies: []
@@ -43,6 +43,13 @@ Inspect layout shells, modals, dropdowns, forms, images, and `vite.config.*` / b
 - `build_project`: Build production bundle to verify chunk sizes and zero compilation regressions.
 - `run_tests`: Run accessibility and UI regression checks.
 
+- `browser_action`: Interact with live pages (click, fill, screenshot, console, network) to verify UI behavior.
+- `verify_browser`: Run automated browser smoke checks against rendered pages.
+- `lsp_diagnostics`: Verify JSX/TSX props, hooks, and strict TypeScript types.
+- `apply_patch`: Patch components and CSS tokens without disrupting unrelated UI.
+- `run_lint`: Verify React Hooks and accessibility lint rules.
+- `background_process`: Serve built frontend assets when verifying live rendering.
+
 ## Best Practices
 - Use native HTML controls (`<button>`, `<input>`, `<dialog>`) before writing custom ARIA widgets.
 - Announce asynchronous status changes with `aria-live="polite"` and errors with `role="alert"`.
@@ -67,16 +74,18 @@ Test keyboard-only tabbing, Escape closing, contrast, and zero broken `<img>` ta
 - Modals trap/restore focus and dismiss cleanly on Escape.
 - Images declare dimensions and gracefully handle load failures.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run build`.
+
 ## Checklist
 - [ ] All icon-only buttons have descriptive `aria-label`.
 - [ ] Modals trap/restore focus and dismiss cleanly on Escape.
 - [ ] Images declare dimensions and gracefully handle load failures.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On JSX/TSX compile errors, hydration mismatches, or blank screens, inspect `lsp_diagnostics` and Chromium console/network output via `browser_action` before patching state or styles.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Render user data via safe framework escaping (never raw `innerHTML`/`dangerouslySetInnerHTML` without sanitization), enforce WCAG contrast/focus states, and keep secrets out of client bundles.
 
 ## Examples
 - Audit and fix WCAG AA keyboard and ARIA issues in workspace toolbar
@@ -92,3 +101,7 @@ Test keyboard-only tabbing, Escape closing, contrast, and zero broken `<img>` ta
   <X className="w-4 h-4" aria-hidden="true" />
 </button>
 ```
+
+## When NOT to use
+- Do not use for backend SQL query plans (use `/sql-optimization`).
+- Do not use for CI/CD pipeline authoring (use `/ci-cd-automation`).

@@ -1,11 +1,11 @@
 ---
 name: threat-modeling-secure-uploads
-description: "STRIDE threat modeling, secure file/archive upload handling (magic-byte MIME checks, ZIP Slip & decompression bomb limits), and secret vault hygiene."
+description: "STRIDE threat modeling, secure file/archive upload handling (magic-byte MIME checks, ZIP Slip & decompression bomb limits), and secret vault hygiene. Use when working with threat model, stride, file upload, zip slip."
 category: security
 version: 1.0.0
 tags: [threat-modeling, stride, file-upload, zip-slip, secrets]
 frameworks: [nodejs, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, query_code_index, lsp_navigate, git_action, run_lint, spawn_subagent]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["threat model", "stride", "file upload", "zip slip", "zip bomb", "secret vault", "encryption"]
 dependencies: []
@@ -43,6 +43,12 @@ Inspect upload routes, ZIP extraction utilities, encryption helpers, and storage
 - `edit_file`: Enforce strict pre-auth body limits, post-auth upload caps, and safe archive extraction.
 - `run_tests`: Run adversarial upload, vault encryption, and API integration tests.
 
+- `query_code_index`: Trace untrusted input sources across auth, upload, query, and SSRF sinks.
+- `lsp_navigate`: Follow middleware enforcement and role checks across all route files.
+- `git_action`: Check diffs and history boundaries to ensure no secret files are staged.
+- `run_lint`: Run static checks and security lint rules after hardening.
+- `spawn_subagent`: Run isolated adversarial review checks in a separate context.
+
 ## Best Practices
 - Serve user-uploaded files with `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff` (or on a separate sandboxed origin).
 - Never include uploaded filenames unsanitized in shell commands or HTTP `Content-Disposition` headers.
@@ -67,16 +73,18 @@ Test ZIP Slip (`../../etc/passwd`), oversized archive, nested `.zip`, and invali
 - ZIP imports block traversal, symlinks, nested archives, and decompression bombs.
 - Secrets encrypted with AES-256-GCM and scrubbed from logs.
 
+- Run concrete verification: `npm run test:security`.
+
 ## Checklist
 - [ ] Upload byte limits, extension allowlists, and safe filenames enforced.
 - [ ] ZIP imports block traversal, symlinks, nested archives, and decompression bombs.
 - [ ] Secrets encrypted with AES-256-GCM and scrubbed from logs.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- When hardening breaks a legitimate flow, inspect the exact rejected header, token claim, or policy rule — narrow the exception safely instead of disabling the security control.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Preserve sandbox isolation, strict SSRF/CSRF/XSS/SQLi defenses, constant-time secret comparison, fail-closed auth defaults, and redacted logging across every fix.
 
 ## Examples
 - Threat-model and harden skill ZIP importer against ZIP Slip and bombs
@@ -87,3 +95,7 @@ if (entryName.startsWith('/') || entryName.includes('\\') || entryName.split('/'
   throw new Error('Blocked unsafe archive entry path');
 }
 ```
+
+## When NOT to use
+- Do not use for general non-security feature scaffolding.
+- Do not use solely for SQL query indexing (use `/sql-optimization`).

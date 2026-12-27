@@ -1,16 +1,18 @@
 ---
 name: dependency-audit
-description: Memeriksa package.json, versi paket, skrip lifecycle install berisiko, dan risiko keamanan rantai pasok dependensi.
+description: "Memeriksa package.json, versi paket, skrip lifecycle install berisiko, dan risiko keamanan rantai pasok dependensi. Gunakan saat mengerjakan tugas terkait dependensi, dependency audit, npm audit, package.json."
 category: security
 version: 1.0.0
 tags: [dependencies, npm, supply-chain, package-json, audit]
-tools: [inspect_dependencies, read_file, search_files, edit_file, validate_project]
+tools: [inspect_dependencies, read_file, search_files, edit_file, validate_project, query_code_index, lsp_navigate, git_action, run_lint, spawn_subagent]
 permissions: [READ, WRITE]
 triggers: [dependensi, dependency audit, npm audit, package.json, lifecycle script]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -34,8 +36,16 @@ Gunakan sebelum menjalankan instalasi paket baru, saat meninjau proyek impor pih
 - `search_files`: Memeriksa apakah paket tertentu benar-benar digunakan.
 - `edit_file`: Memperbarui versi atau menghapus paket mencurigakan.
 
+- `query_code_index`: Trace untrusted input sources across auth, upload, query, and SSRF sinks.
+- `lsp_navigate`: Follow middleware enforcement and role checks across all route files.
+- `git_action`: Check diffs and history boundaries to ensure no secret files are staged.
+- `run_lint`: Run static checks and security lint rules after hardening.
+- `spawn_subagent`: Run isolated adversarial review checks in a separate context.
+
 ## Verification
 - `inspect_dependencies` melaporkan status audit lifecycle script aman dan `validate_project` lulus.
+
+- Jalankan perintah verifikasi nyata: `npm run test:security`.
 
 ## Failure handling
 - Jika proyek tidak memakai `package.json` (web statis murni), laporkan hasil apa adanya tanpa memaksakan file baru.

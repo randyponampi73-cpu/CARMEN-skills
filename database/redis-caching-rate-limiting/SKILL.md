@@ -1,11 +1,11 @@
 ---
 name: redis-caching-rate-limiting
-description: "Redis architecture for cache-aside patterns, sliding-window rate limiting, atomic Lua/pipeline operations, session stores, and graceful fallback."
+description: "Redis architecture for cache-aside patterns, sliding-window rate limiting, atomic Lua/pipeline operations, session stores, and graceful fallback. Use when working with redis, cache invalidation, rate limiter, sliding window."
 category: database
 version: 1.0.0
 tags: [redis, caching, rate-limiting, ttl, distributed]
 frameworks: [redis, nodejs]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["redis", "cache invalidation", "rate limiter", "sliding window", "ttl", "pubsub"]
 dependencies: []
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -43,6 +44,12 @@ Inspect existing Redis client wrapper, key naming conventions, rate limiter, and
 - `edit_file`: Enforce deterministic key prefixes, bounded TTLs, and graceful fallback when Redis is absent.
 - `run_tests`: Run rate-limiter, quota, and Redis configuration parsing tests.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Best Practices
 - Add ±10% TTL jitter to prevent synchronized cache expiration storms.
 - Use `SCAN` instead of `KEYS *` when iterating keys in production.
@@ -67,16 +74,18 @@ Test both Redis-connected paths and graceful degradation when Redis is unavailab
 - Zero usage of blocking `KEYS *` commands.
 - Graceful shutdown and outage behavior verified.
 
+- Run concrete verification: `npm run test:postgres`.
+
 ## Checklist
 - [ ] All keys are namespaced and carry explicit TTLs.
 - [ ] Zero usage of blocking `KEYS *` commands.
 - [ ] Graceful shutdown and outage behavior verified.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On migration or constraint errors, capture the exact SQLSTATE code, lock wait, or plan node via `query_database`; roll back failed transactions cleanly and fix migrations additively.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Never run destructive `DROP`/`TRUNCATE` against populated tables without explicit backup/approval, enforce tenant schema/RLS isolation, and block SQL injection with parameterized queries only.
 
 ## Examples
 - Implement atomic Redis sliding-window API rate limiter
@@ -88,3 +97,7 @@ const count = await redis.incr(key);
 if (count === 1) await redis.expire(key, windowSeconds);
 const allowed = count <= maxRequests;
 ```
+
+## When NOT to use
+- Do not use for durable relational persistence or financial ledgers (use `/postgresql-production-engineering`).
+- Do not use for frontend browser caching/service workers (use `/mobile-pwa-responsive-engineering`).

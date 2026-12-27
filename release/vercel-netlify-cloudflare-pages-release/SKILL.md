@@ -1,13 +1,13 @@
 ---
 name: vercel-netlify-cloudflare-pages-release
-description: "Static and full-stack release engineering for Vercel, Netlify, and Cloudflare Pages: build adapters, SPA fallback rewrites, security headers, and preview environments."
+description: "Static and full-stack release engineering for Vercel, Netlify, and Cloudflare Pages: build adapters, SPA fallback rewrites, security headers, and preview environments. Use when working with vercel, netlify, cloudflare pages, spa rewrite."
 category: release
 version: 1.0.0
 tags: [vercel, netlify, cloudflare-pages, deployment, release]
 frameworks: [vite, nextjs, cloudflare]
-tools: [list_files, read_file, search_files, write_file, edit_file, build_project, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, build_project, validate_project, git_action, check_migrations, verify_browser, update_requirement_checklist]
 permissions: [READ, WRITE, DEPLOY, EXECUTE]
-triggers: ["vercel", "netlify", "cloudflare pages", "spa rewrite", "preview deploy", "static deploy"]
+triggers: [vercel, netlify, cloudflare pages, spa rewrite, preview deploy, static deploy]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
@@ -44,6 +44,11 @@ Read `package.json`, `vite.config.*`, `vercel.json`, `netlify.toml`, `_redirects
 - `build_project`: Verify production static bundle builds cleanly into `dist/`.
 - `validate_project`: Confirm deployment configuration and workspace files pass validation.
 
+- `git_action`: Check clean working tree, diff stat, and release tag readiness.
+- `check_migrations`: Confirm migrations are backward-compatible and rollback-ready.
+- `verify_browser`: Smoke-check production/preview build in a real browser.
+- `update_requirement_checklist`: Ensure every release gate item has verifiable output evidence.
+
 ## Best Practices
 - Pin Node.js version via `engines.node` or `.nvmrc` for deterministic cloud builds.
 - Cache hashed `/assets/*` immutably and keep `index.html` `no-cache` so users always receive fresh releases.
@@ -74,10 +79,10 @@ Verify clean `npm run build` and check generated `dist/` structure.
 - [ ] Production build verified cleanly before release.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- If any pre-release gate, migration dry-run, or live smoke check fails, halt promotion immediately, record exact failing output, and execute the documented rollback path.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Verify clean working tree with zero leaked `.env`/credentials, confirm backward-compatible DB migrations, and never push/deploy/release without explicit user approval.
 
 ## Examples
 - Create vercel.json and netlify.toml with safe SPA rewrites and caching headers
@@ -93,3 +98,6 @@ Verify clean `npm run build` and check generated `dist/` structure.
   ]
 }
 ```
+
+## When NOT to use
+- Do not use for self-hosted Docker/Caddy Linux VPS deployments (use `/caddy-nginx-reverse-proxy-linux` or `/docker-management`).

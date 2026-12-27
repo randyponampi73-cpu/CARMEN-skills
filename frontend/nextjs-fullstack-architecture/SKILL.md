@@ -1,11 +1,11 @@
 ---
 name: nextjs-fullstack-architecture
-description: "Next.js App Router engineering for React Server Components, Server Actions, caching/revalidation, route handlers, streaming Suspense, and hydration safety."
+description: "Next.js App Router engineering for React Server Components, Server Actions, caching/revalidation, route handlers, streaming Suspense, and hydration safety. Use when working with nextjs, next.js, app router, server component."
 category: frontend
 version: 1.0.0
 tags: [nextjs, app-router, rsc, ssr, server-actions]
 frameworks: [nextjs, react, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, build_project, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, build_project, validate_project, browser_action, verify_browser, lsp_diagnostics, apply_patch, run_lint, background_process]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["nextjs", "next.js", "app router", "server component", "server action", "hydration"]
 dependencies: []
@@ -44,6 +44,13 @@ Inspect `next.config.*`, `app/` layout hierarchy, middleware/proxy configuration
 - `build_project`: Run production build to confirm SSR, RSC boundaries, and route bundling succeed.
 - `validate_project`: Verify project files, `package.json`, and entry integrity.
 
+- `browser_action`: Interact with live pages (click, fill, screenshot, console, network) to verify UI behavior.
+- `verify_browser`: Run automated browser smoke checks against rendered pages.
+- `lsp_diagnostics`: Verify JSX/TSX props, hooks, and strict TypeScript types.
+- `apply_patch`: Patch components and CSS tokens without disrupting unrelated UI.
+- `run_lint`: Verify React Hooks and accessibility lint rules.
+- `background_process`: Serve built frontend assets when verifying live rendering.
+
 ## Best Practices
 - Co-locate `loading.tsx`, `error.tsx`, and `not-found.tsx` per route segment.
 - Use `server-only` package guards on modules importing database clients or secret keys.
@@ -68,16 +75,18 @@ Verify production build (`next build`) catches static/dynamic boundary violation
 - Every Server Action validates input and authenticates caller.
 - `next build` completes with zero hydration or serialization warnings.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run build`.
+
 ## Checklist
 - [ ] `"use client"` restricted strictly to interactive leaf components.
 - [ ] Every Server Action validates input and authenticates caller.
 - [ ] `next build` completes with zero hydration or serialization warnings.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On JSX/TSX compile errors, hydration mismatches, or blank screens, inspect `lsp_diagnostics` and Chromium console/network output via `browser_action` before patching state or styles.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Render user data via safe framework escaping (never raw `innerHTML`/`dangerouslySetInnerHTML` without sanitization), enforce WCAG contrast/focus states, and keep secrets out of client bundles.
 
 ## Examples
 - Migrate legacy pages route to App Router Server Components
@@ -98,3 +107,7 @@ export async function updateProjectTitle(raw: unknown) {
   revalidateTag(`project-${input.id}`);
 }
 ```
+
+## When NOT to use
+- Do not use for plain Vite React SPAs without App Router/SSR (use `/react-typescript-engineering`).
+- Do not use for Vue or Svelte applications (use `/vue-svelte-frontend-patterns`).

@@ -1,16 +1,18 @@
 ---
 name: technical-documentation
-description: Menyusun dan memperbarui dokumentasi teknis (README, panduan API, arsitektur, dan runbook) berdasarkan implementasi kode aktual.
+description: "Menyusun dan memperbarui dokumentasi teknis (README, panduan API, arsitektur, dan runbook) berdasarkan implementasi kode aktual. Gunakan saat mengerjakan tugas terkait dokumentasi, readme, docs, panduan."
 category: architecture
 version: 1.0.0
 tags: [docs, documentation, readme, markdown, runbook]
-tools: [list_files, read_file, search_files, write_file, edit_file, inspect_dependencies, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, inspect_dependencies, validate_project, glob_files, query_code_index, lsp_navigate, todo_manage, ask_user, spawn_subagent, update_requirement_checklist]
 permissions: [READ, WRITE]
 triggers: [dokumentasi, readme, docs, panduan, architecture doc, changelog]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -32,6 +34,14 @@ Gunakan saat pengguna meminta pembuatan atau sinkronisasi `README.md`, catatan r
 - `inspect_dependencies` / `read_file`: Memverifikasi skrip, endpoint, dan env var nyata.
 - `write_file` / `edit_file`: Menyimpan pembaruan dokumentasi.
 - `validate_project`: Memeriksa kebersihan secret di dokumentasi.
+
+- `glob_files`: Map module directories and file counts quickly across large repositories.
+- `query_code_index`: Inspect symbol graph, imports, and cross-module dependencies.
+- `lsp_navigate`: Follow definitions and references across package boundaries.
+- `todo_manage`: Sequence architectural tasks with clear dependencies before editing.
+- `ask_user`: Clarify ambiguous trade-offs (persistence, scaling, auth) before committing to a design.
+- `spawn_subagent`: Run parallel explorer/reviewer subagents for multi-module assessments.
+- `update_requirement_checklist`: Record architectural constraints and verify each has evidence.
 
 ## Verification
 - Seluruh path file, perintah `npm run`, dan endpoint di dokumen sesuai dengan implementasi aktual.

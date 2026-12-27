@@ -1,11 +1,11 @@
 ---
 name: microservices-event-driven-ddd
-description: "Domain-Driven Design bounded contexts, transactional outbox pattern, idempotent event consumers, saga compensation, and contract versioning."
+description: "Domain-Driven Design bounded contexts, transactional outbox pattern, idempotent event consumers, saga compensation, and contract versioning. Use when working with microservices, event-driven, ddd, bounded context."
 category: architecture
 version: 1.0.0
 tags: [microservices, event-driven, ddd, outbox, distributed-systems]
 frameworks: [nodejs, postgresql, redis]
-tools: [list_files, read_file, search_files, write_file, edit_file]
+tools: [list_files, read_file, search_files, write_file, edit_file, glob_files, query_code_index, lsp_navigate, todo_manage, ask_user, spawn_subagent, update_requirement_checklist]
 permissions: [READ, WRITE]
 triggers: ["microservices", "event-driven", "ddd", "bounded context", "outbox pattern", "saga", "message broker"]
 dependencies: []
@@ -42,6 +42,14 @@ Inspect service boundaries, database schemas, event contracts, and existing inte
 - `write_file`: Create versioned domain event schemas, outbox tables, or architecture decision records.
 - `edit_file`: Decouple cross-service calls into explicit contracts, idempotency keys, and dead-letter handling.
 
+- `glob_files`: Map module directories and file counts quickly across large repositories.
+- `query_code_index`: Inspect symbol graph, imports, and cross-module dependencies.
+- `lsp_navigate`: Follow definitions and references across package boundaries.
+- `todo_manage`: Sequence architectural tasks with clear dependencies before editing.
+- `ask_user`: Clarify ambiguous trade-offs (persistence, scaling, auth) before committing to a design.
+- `spawn_subagent`: Run parallel explorer/reviewer subagents for multi-module assessments.
+- `update_requirement_checklist`: Record architectural constraints and verify each has evidence.
+
 ## Best Practices
 - Keep event schemas backward-compatible (additive optional fields only).
 - Design consumers to tolerate out-of-order and at-least-once delivery.
@@ -66,16 +74,18 @@ Test duplicate event replay, out-of-order arrival, and saga compensation rollbac
 - Outbox pattern prevents DB/broker dual-write inconsistency.
 - All event consumers are idempotent on `eventId`.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run build`.
+
 ## Checklist
 - [ ] Each service owns its own data schema exclusively.
 - [ ] Outbox pattern prevents DB/broker dual-write inconsistency.
 - [ ] All event consumers are idempotent on `eventId`.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- If a boundary refactor triggers circular imports or cross-module type failures, inspect the dependency graph with `query_code_index` / `lsp_navigate` and roll back speculative splits before re-scoping.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Preserve explicit tenant/auth boundaries across module seams, keep secrets out of shared configs/docs, and ask before introducing breaking public contract changes.
 
 ## Examples
 - Design transactional outbox table for order-to-billing events
@@ -91,3 +101,7 @@ export interface DomainEventEnvelope<T> {
   payload: T;
 }
 ```
+
+## When NOT to use
+- Do not use for small single-service apps where a modular monolith is simpler (use `/modular-monolith-clean-architecture`).
+- Do not use for single-table CRUD prototypes (use `/fullstack-development`).

@@ -1,11 +1,11 @@
 ---
 name: go-rust-java-backend-patterns
-description: "Compiled backend systems engineering patterns for Go (net/http, chi), Rust (Axum, Tokio, SQLx), and Java (Spring Boot 3) emphasizing concurrency safety and explicit error handling."
+description: "Compiled backend systems engineering patterns for Go (net/http, chi), Rust (Axum, Tokio, SQLx), and Java (Spring Boot 3) emphasizing concurrency safety and explicit error handling. Use when working with golang, go backend, rust, axum."
 category: backend
 version: 1.0.0
 tags: [go, rust, java, spring-boot, axum, concurrency]
 frameworks: [go, rust, java]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_command, run_tests, build_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_command, run_tests, build_project, install_dependencies, apply_patch, background_process, lsp_diagnostics, run_lint, inspect_runtime]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["golang", "go backend", "rust", "axum", "tokio", "java", "spring boot"]
 dependencies: []
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires the target language runtime toolchain in the sandbox or local Docker container."
 ---
 
 ## Purpose
@@ -44,6 +45,13 @@ Read `go.mod`, `Cargo.toml`, or `pom.xml`/`build.gradle`, main server entrypoint
 - `run_command`: Run language-specific linters, formatters, or static checks inside the sandbox.
 - `run_tests`: Execute service unit and handler integration tests.
 - `build_project`: Compile the backend binary/artifact to verify zero compilation errors.
+
+- `install_dependencies`: Install required runtime packages following project permission policy.
+- `apply_patch`: Edit handlers, services, and workers with compact unified patches.
+- `background_process`: Start and manage backend servers or workers for live verification.
+- `lsp_diagnostics`: Catch type/import errors immediately after editing service modules.
+- `run_lint`: Run project linter across modified backend files.
+- `inspect_runtime`: Verify sandbox runtime toolchain, ports, and available services.
 
 ## Best Practices
 - Run Go tests with `-race` to catch data races early.
@@ -75,10 +83,10 @@ Include concurrency/race tests and table-driven unit tests for error and boundar
 - [ ] Native build and test suite pass cleanly.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Inspect exact compiler/runtime stderr, exit code, port conflicts, and DB connection errors before patching; stop orphan background processes before re-running smoke tests.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Bind preview servers to loopback unless explicitly required, parameterize every SQL/DB query, enforce request timeouts and payload caps, and run untrusted code strictly inside the sandbox.
 
 ## Examples
 - Add graceful shutdown and context timeout to Go HTTP service
@@ -96,3 +104,7 @@ func handleHealth(w http.ResponseWriter, r *http.Request) {
     _, _ = w.Write([]byte(`{"ok":true}`))
 }
 ```
+
+## When NOT to use
+- Do not use for Node/TypeScript Express/Fastify apps (use `/nodejs-express-fastify-architecture`) or Python services (use `/python-fastapi-django-engineering`).
+- Do not use for PHP/Laravel (use `/php-laravel-engineering`) or .NET/C# (use `/dotnet-csharp-engineering`).

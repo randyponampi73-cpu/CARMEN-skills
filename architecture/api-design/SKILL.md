@@ -1,16 +1,18 @@
 ---
 name: api-design
-description: Merancang kontrak REST API yang konsisten, tervalidasi, aman, backward-compatible, serta lengkap dengan skema request/response.
+description: "Merancang kontrak REST API yang konsisten, tervalidasi, aman, backward-compatible, serta lengkap dengan skema request/response. Gunakan saat mengerjakan tugas terkait api design, desain api, kontrak api, endpoint contract."
 category: architecture
 version: 1.0.0
 tags: [api, rest, openapi, contract, endpoints, schema]
-tools: [list_files, read_file, search_files, write_file, edit_file, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, validate_project, glob_files, query_code_index, lsp_navigate, todo_manage, ask_user, spawn_subagent, update_requirement_checklist]
 permissions: [READ, WRITE]
-triggers: [api design, desain api, kontrak api, endpoint baru, rest api, openapi]
+triggers: [api design, desain api, kontrak api, endpoint contract, api spec]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -33,8 +35,18 @@ Gunakan saat mendesain endpoint API baru, menyelaraskan tipe TypeScript client-s
 - `write_file` / `edit_file`: Memperbarui file tipe atau spesifikasi kontrak API.
 - `validate_project`: Memastikan validitas proyek.
 
+- `glob_files`: Map module directories and file counts quickly across large repositories.
+- `query_code_index`: Inspect symbol graph, imports, and cross-module dependencies.
+- `lsp_navigate`: Follow definitions and references across package boundaries.
+- `todo_manage`: Sequence architectural tasks with clear dependencies before editing.
+- `ask_user`: Clarify ambiguous trade-offs (persistence, scaling, auth) before committing to a design.
+- `spawn_subagent`: Run parallel explorer/reviewer subagents for multi-module assessments.
+- `update_requirement_checklist`: Record architectural constraints and verify each has evidence.
+
 ## Verification
 - Kontrak API baru tetap backward-compatible dengan endpoint dan pemanggil eksisting.
+
+- Jalankan perintah verifikasi nyata: `npm run typecheck && npm run lint && npm run build`.
 
 ## Failure handling
 - Jika perubahan kontrak mengharuskan breaking change, tandai secara eksplisit dan perbarui seluruh pemanggil di frontend.

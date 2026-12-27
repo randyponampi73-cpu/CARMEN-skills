@@ -1,16 +1,19 @@
 ---
 name: ci-cd-automation
-description: Merancang workflow CI/CD GitHub Actions untuk typecheck, lint, test, build, dan pengemasan artefak secara aman.
+description: "Merancang workflow CI/CD GitHub Actions untuk typecheck, lint, test, build, dan pengemasan artefak secara aman. Gunakan saat mengerjakan tugas terkait ci pipeline, cd pipeline, github actions, workflow yaml."
 category: devops
 version: 1.0.0
 tags: [ci, cd, github-actions, pipeline, automation, workflow]
-tools: [list_files, read_file, write_file, edit_file, inspect_dependencies, validate_project]
+tools: [list_files, read_file, write_file, edit_file, inspect_dependencies, validate_project, inspect_runtime, background_process, glob_files, git_action, check_migrations]
 permissions: [READ, WRITE]
-triggers: [ci, cd, github actions, pipeline, workflow yaml, otomasi build]
+triggers: [ci pipeline, cd pipeline, github actions, workflow yaml, otomasi build, gitlab ci]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires Docker/Compose or reverse-proxy CLI when executing live container/proxy checks."
 ---
 
 ## Purpose
@@ -32,6 +35,12 @@ Gunakan saat menyiapkan otomatisasi pengujian, linting, build Docker/Web, atau b
 - `inspect_dependencies`: Memverifikasi versi Node dan skrip NPM yang akan dipanggil CI.
 - `write_file` / `edit_file`: Menulis file `.github/workflows/*.yml`.
 - `validate_project`: Memastikan tidak ada secret plaintext di workflow.
+
+- `inspect_runtime`: Inspect active container/sandbox isolation, ports, and installed binaries.
+- `background_process`: Start healthcheck/preview processes and verify graceful shutdown.
+- `glob_files`: Find Dockerfiles, compose manifests, CI workflows, and reverse-proxy configs.
+- `git_action`: Inspect repository state and commit/diff hygiene before release steps.
+- `check_migrations`: Verify database migration safety prior to deployment.
 
 ## Verification
 - Seluruh skrip (`npm ci`, `npm test`, `npm run build`) di workflow cocok dengan `package.json`.

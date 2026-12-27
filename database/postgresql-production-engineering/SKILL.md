@@ -1,13 +1,13 @@
 ---
 name: postgresql-production-engineering
-description: "Production PostgreSQL schema design, B-tree/GIN/partial indexing, EXPLAIN ANALYZE optimization, transactions, RLS, and zero-downtime migrations."
+description: "Production PostgreSQL schema design, B-tree/GIN/partial indexing, EXPLAIN ANALYZE optimization, transactions, RLS, and zero-downtime migrations. Use when working with postgresql tuning, postgres production, explain analyze, gin index."
 category: database
 version: 1.0.0
 tags: [postgresql, postgres, sql, indexing, migrations]
 frameworks: [postgresql, sql]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, WRITE, DATABASE, EXECUTE]
-triggers: ["postgresql", "postgres", "explain analyze", "gin index", "rls", "zero-downtime migration", "pg"]
+triggers: [postgresql tuning, postgres production, explain analyze, gin index, rls, zero-downtime migration, pgvector setup]
 dependencies: []
 conflicts: []
 execution_mode: sequential
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -43,6 +44,12 @@ Inspect SQL migrations, schema files, repository queries, and DB connection conf
 - `edit_file`: Align SQLite/Postgres schema parity, add missing indexes, and harden parameterized queries.
 - `run_tests`: Run PostgreSQL schema, migration rollback, and dialect parity tests.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Best Practices
 - Use `CREATE INDEX CONCURRENTLY` in live production environments to avoid blocking writes.
 - Set `statement_timeout` and `lock_timeout` on migration sessions to avoid cascading lock queues.
@@ -67,16 +74,18 @@ Test migration up/down idempotency and verify query plans on realistic row count
 - Timestamps use `TIMESTAMPTZ` and money uses exact numeric/integer types.
 - Migrations are additive, idempotent, and rollback-safe.
 
+- Run concrete verification: `npm run test:postgres`.
+
 ## Checklist
 - [ ] All queries strictly parameterized with `$1..$N`.
 - [ ] Timestamps use `TIMESTAMPTZ` and money uses exact numeric/integer types.
 - [ ] Migrations are additive, idempotent, and rollback-safe.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On migration or constraint errors, capture the exact SQLSTATE code, lock wait, or plan node via `query_database`; roll back failed transactions cleanly and fix migrations additively.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Never run destructive `DROP`/`TRUNCATE` against populated tables without explicit backup/approval, enforce tenant schema/RLS isolation, and block SQL injection with parameterized queries only.
 
 ## Examples
 - Optimize slow PostgreSQL activity feed query with composite partial index
@@ -87,3 +96,7 @@ CREATE INDEX IF NOT EXISTS idx_orders_org_status_created
   ON orders (org_id, status, created_at DESC)
   WHERE archived_at IS NULL;
 ```
+
+## When NOT to use
+- Do not use for NoSQL document modeling (use `/mongodb-nosql-modeling`).
+- Do not use for simple initial ER modeling before choosing PostgreSQL-specific features (use `/database-design`).

@@ -1,16 +1,18 @@
 ---
 name: regression-analysis
-description: Membandingkan perubahan workspace terhadap versi sebelumnya untuk menemukan penyebab regresi fitur atau test yang tiba-tiba gagal.
+description: "Membandingkan perubahan workspace terhadap versi sebelumnya untuk menemukan penyebab regresi fitur atau test yang tiba-tiba gagal. Gunakan saat mengerjakan tugas terkait regresi, regression, sebelumnya jalan, rusak setelah edit."
 category: debugging
 version: 1.0.0
 tags: [regression, diff, version, rollback, debug]
-tools: [workspace_diff, read_file, search_files, read_logs, run_tests, rollback_checkpoint, validate_project]
+tools: [workspace_diff, read_file, search_files, read_logs, run_tests, rollback_checkpoint, validate_project, lsp_diagnostics, lsp_navigate, apply_patch, git_action, run_lint, browser_action]
 permissions: [READ, WRITE, EXECUTE]
-triggers: [regresi, regression, sebelumnya jalan, rusak setelah edit, diff]
+triggers: [regresi, regression, sebelumnya jalan, rusak setelah edit, workspace diff]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project, run_tests]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -35,8 +37,17 @@ Gunakan ketika fitur yang sebelumnya berjalan mendadak rusak setelah serangkaian
 - `read_file`: Memeriksa diff logika pada file terdampak.
 - `rollback_checkpoint`: Mengembalikan kondisi aman bila dibutuhkan.
 
+- `lsp_diagnostics`: Pull exact compiler/type diagnostics without guessing line numbers.
+- `lsp_navigate`: Jump to definitions and call sites to trace root causes accurately.
+- `apply_patch`: Apply targeted minimal-diff bug fixes.
+- `git_action`: Inspect recent commits, status, and diffs to isolate regressions safely.
+- `run_lint`: Verify lint cleanliness after applying fixes.
+- `browser_action`: Reproduce and inspect runtime UI errors, console logs, and network failures.
+
 ## Verification
 - `validate_project` dan test regresi yang semula gagal kembali lulus.
+
+- Jalankan perintah verifikasi nyata: `npm run typecheck && npm run lint && npm test`.
 
 ## Failure handling
 - Jika diff tidak menunjukkan penyebab di file yang diubah, periksa perubahan `package.json` atau `schema.sql`.

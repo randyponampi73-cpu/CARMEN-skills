@@ -1,16 +1,19 @@
 ---
 name: test-execution
-description: Menjalankan test suite proyek di lingkungan sandbox terisolasi, mengumpulkan metrik lulus/gagal, dan melaporkan bukti hasil uji.
+description: "Menjalankan test suite proyek di lingkungan sandbox terisolasi, mengumpulkan metrik lulus/gagal, dan melaporkan bukti hasil uji. Gunakan saat mengerjakan tugas terkait jalankan test, run test, uji proyek, cek test."
 category: testing
 version: 1.0.0
 tags: [test, run-tests, verification, sandbox, report]
-tools: [list_files, read_file, run_tests, run_command, read_logs, validate_project]
+tools: [list_files, read_file, run_tests, run_command, read_logs, validate_project, browser_action, verify_browser, background_process, lsp_diagnostics, apply_patch, run_lint]
 permissions: [READ, EXECUTE]
-triggers: [jalankan test, run test, uji proyek, cek test, test suite]
+triggers: [jalankan test, run test, uji proyek, cek test]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [run_tests]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Browser E2E tests require Playwright + Chromium installed in the environment."
 ---
 
 ## Purpose
@@ -33,6 +36,13 @@ Gunakan ketika pengguna meminta menjalankan pengujian, memverifikasi hasil perub
 - `run_tests`: Mengeksekusi `npm test` di sandbox terisolasi.
 - `run_command`: Menjalankan berkas uji spesifik saat debugging.
 - `read_logs`: Mengambil detail keluaran eksekusi.
+
+- `browser_action`: Drive real Headless Chromium interactions, screenshots, console, and network assertions.
+- `verify_browser`: Run automated browser verification against live routes.
+- `background_process`: Boot app servers in background while running integration/E2E suites, then stop cleanly.
+- `lsp_diagnostics`: Ensure test suites and mocks strictly match production types.
+- `apply_patch`: Repair or expand test assertions minimally without weakening coverage.
+- `run_lint`: Ensure test code passes lint rules.
 
 ## Verification
 - Hasil status akhir didasarkan pada exit code dan output aktual dari `run_tests`.

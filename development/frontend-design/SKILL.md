@@ -1,16 +1,18 @@
 ---
 name: frontend-design
-description: Merancang antarmuka web responsif dengan hierarki tipografi kuat, kontras WCAG AA, tata letak presisi, dan bebas template generik.
+description: "Merancang antarmuka web responsif dengan hierarki tipografi kuat, kontras WCAG AA, tata letak presisi, dan bebas template generik. Gunakan saat mengerjakan tugas terkait desain antarmuka, desain ui, ux design, layout halaman."
 category: development
 version: 1.0.0
 tags: [ui, ux, frontend, css, tailwind, responsive, design]
-tools: [list_files, read_file, write_file, edit_file, validate_project, build_project]
+tools: [list_files, read_file, write_file, edit_file, validate_project, build_project, glob_files, apply_patch, delete_file, install_dependencies, lsp_diagnostics, run_lint, todo_manage, update_requirement_checklist]
 permissions: [READ, WRITE, EXECUTE]
-triggers: [ui, ux, desain, tampilan, layout, responsif, frontend, halaman]
+triggers: [desain antarmuka, desain ui, ux design, layout halaman, responsif, frontend design, tampilan web]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -36,6 +38,15 @@ Gunakan ketika pengguna membangun atau memperbarui halaman web, dashboard, formu
 - `edit_file`: Memperbaiki tata letak, spacing, atau responsivitas pada file yang sudah ada.
 - `validate_project`: Memastikan `index.html` valid dan tidak menyisakan starter placeholder.
 - `build_project`: Memverifikasi bundel frontend sukses dikompilasi.
+
+- `glob_files`: Survey project structure quickly before designing edits.
+- `apply_patch`: Prefer compact targeted patches over rewriting existing files.
+- `delete_file`: Remove obsolete scratch or dead files explicitly when safe and requested.
+- `install_dependencies`: Install missing packages before building or running tests.
+- `lsp_diagnostics`: Validate TypeScript symbols and imports right after edits.
+- `run_lint`: Run ESLint/project linter before claiming completion.
+- `todo_manage`: Track multi-step implementation progress cleanly.
+- `update_requirement_checklist`: Verify every user requirement has concrete evidence.
 
 ## Verification
 - `validate_project` dan `build_project` (jika ada) berstatus sukses.

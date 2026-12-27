@@ -1,11 +1,11 @@
 ---
 name: capacitor-mobile-security-performance
-description: "Hybrid mobile engineering guidance for user apps built with Capacitor: typed native plugin bridges, WebView security hardening, secure storage, and 60fps mobile UI."
+description: "Hybrid mobile engineering guidance for user apps built with Capacitor: typed native plugin bridges, WebView security hardening, secure storage, and 60fps mobile UI. Use when working with capacitor, webview, mobile bridge, mobile security."
 category: mobile
 version: 1.0.0
 tags: [capacitor, mobile, webview, hybrid-app, mobile-security]
 frameworks: [capacitor, react, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, build_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, build_project, browser_action, verify_browser, inspect_runtime, run_lint]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["capacitor", "webview", "mobile bridge", "mobile security", "hybrid mobile"]
 dependencies: []
@@ -43,6 +43,11 @@ Inspect `capacitor.config.*`, `package.json`, frontend build output directory, a
 - `edit_file`: Tighten WebView CSP, safe-area padding, and GPU-composited transitions.
 - `build_project`: Build the web asset bundle cleanly for downstream Capacitor packaging.
 
+- `browser_action`: Inspect mobile viewports (375px/390px), touch targets, overflow, and console errors.
+- `verify_browser`: Confirm rendered mobile/PWA views load cleanly without runtime errors.
+- `inspect_runtime`: Check honestly whether native APK/EAS toolchains are installed.
+- `run_lint`: Check TypeScript/React lint rules across mobile components.
+
 ## Best Practices
 - Handle hardware back button and deep-link app URL events cleanly in one central lifecycle hook.
 - Gracefully degrade native haptics/camera/share calls when previewed in desktop browsers.
@@ -67,16 +72,18 @@ Unit-test plugin adapter wrappers with web fallback mocks and verify responsive 
 - WebView navigation allowlist and HTTPS-only policy enforced.
 - No secrets stored in plaintext local storage.
 
+- Run concrete verification: `npm run typecheck && npm run build`.
+
 ## Checklist
 - [ ] Native plugin calls wrapped with safe web fallbacks.
 - [ ] WebView navigation allowlist and HTTPS-only policy enforced.
 - [ ] No secrets stored in plaintext local storage.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On viewport overflow, service worker cache staleness, or native bridge failures, capture exact console errors and computed layout metrics at 375px/390px before editing.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Validate WebView/deep-link origins, never store plaintext tokens in insecure storage, and state honestly when native APK/iOS build toolchains are unavailable.
 
 ## Examples
 - Wrap Capacitor Share and Storage plugins with typed web fallbacks
@@ -91,3 +98,7 @@ export async function copyToClipboardSafe(text: string): Promise<boolean> {
   return false;
 }
 ```
+
+## When NOT to use
+- Do not use for Expo/React Native apps (use `/expo-react-native-engineering`).
+- Do not use for desktop-only backend APIs.

@@ -1,16 +1,18 @@
 ---
 name: architecture-review
-description: Mengevaluasi arsitektur aplikasi secara menyeluruh (modularitas, batas tanggung jawab, skalabilitas, dan ketahanan kegagalan).
+description: "Mengevaluasi arsitektur aplikasi secara menyeluruh (modularitas, batas tanggung jawab, skalabilitas, dan ketahanan kegagalan). Use when working with architecture review, tinjau arsitektur, evaluasi arsitektur, struktur proyek."
 category: architecture
 version: 1.0.0
 tags: [architecture, review, modularity, scalability, trade-offs]
-tools: [list_files, read_file, search_files, inspect_dependencies, validate_project, update_project_memory]
+tools: [list_files, read_file, search_files, inspect_dependencies, validate_project, update_project_memory, glob_files, query_code_index, lsp_navigate, todo_manage, ask_user, spawn_subagent, update_requirement_checklist]
 permissions: [READ, WRITE]
 triggers: [architecture review, tinjau arsitektur, evaluasi arsitektur, struktur proyek]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -34,8 +36,18 @@ Gunakan pada mode Diskusi atau sebelum perubahan besar untuk memahami dampak lin
 - `inspect_dependencies`: Meninjau dependensi eksternal.
 - `update_project_memory`: Mencatat keputusan arsitektur penting lintas giliran.
 
+- `glob_files`: Map module directories and file counts quickly across large repositories.
+- `query_code_index`: Inspect symbol graph, imports, and cross-module dependencies.
+- `lsp_navigate`: Follow definitions and references across package boundaries.
+- `todo_manage`: Sequence architectural tasks with clear dependencies before editing.
+- `ask_user`: Clarify ambiguous trade-offs (persistence, scaling, auth) before committing to a design.
+- `spawn_subagent`: Run parallel explorer/reviewer subagents for multi-module assessments.
+- `update_requirement_checklist`: Record architectural constraints and verify each has evidence.
+
 ## Verification
 - Setiap klaim tentang arsitektur merujuk path file aktual yang telah dibaca.
+
+- Run concrete verification: `npm run typecheck && npm run lint && npm run build`.
 
 ## Failure handling
 - Bedakan secara tegas antara fakta yang dibaca langsung di kode dan asumsi atau komponen yang tidak tersedia di lingkungan.

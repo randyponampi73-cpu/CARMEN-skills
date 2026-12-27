@@ -1,16 +1,18 @@
 ---
 name: system-design
-description: Merancang arsitektur sistem end-to-end mencakup komponen, model data, antrean, caching, serta pola degradasi aman (fail-closed).
+description: "Merancang arsitektur sistem end-to-end mencakup komponen, model data, antrean, caching, serta pola degradasi aman (fail-closed). Gunakan saat mengerjakan tugas terkait system design, desain sistem, rancang sistem, blueprint."
 category: architecture
 version: 1.0.0
 tags: [system-design, blueprint, scalability, fault-tolerance, components]
-tools: [list_files, read_file, search_files, write_file, update_project_memory, validate_project]
+tools: [list_files, read_file, search_files, write_file, update_project_memory, validate_project, glob_files, query_code_index, lsp_navigate, todo_manage, ask_user, spawn_subagent, update_requirement_checklist]
 permissions: [READ, WRITE]
 triggers: [system design, desain sistem, rancang sistem, blueprint, arsitektur baru]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -33,8 +35,18 @@ Gunakan ketika merencanakan aplikasi kompleks baru, memecah layanan besar, atau 
 - `write_file`: Menulis dokumen desain atau kerangka antarmuka.
 - `update_project_memory`: Menyimpan keputusan arsitektur untuk giliran implementasi berikutnya.
 
+- `glob_files`: Map module directories and file counts quickly across large repositories.
+- `query_code_index`: Inspect symbol graph, imports, and cross-module dependencies.
+- `lsp_navigate`: Follow definitions and references across package boundaries.
+- `todo_manage`: Sequence architectural tasks with clear dependencies before editing.
+- `ask_user`: Clarify ambiguous trade-offs (persistence, scaling, auth) before committing to a design.
+- `spawn_subagent`: Run parallel explorer/reviewer subagents for multi-module assessments.
+- `update_requirement_checklist`: Record architectural constraints and verify each has evidence.
+
 ## Verification
 - Rancangan mencantumkan batasan eksplisit dan tidak bergantung pada layanan eksternal yang tidak tersedia tanpa jalur fallback.
+
+- Jalankan perintah verifikasi nyata: `npm run typecheck && npm run lint && npm run build`.
 
 ## Failure handling
 - Jika mode Diskusi aktif, sajikan rancangan lengkap dalam teks respons tanpa memodifikasi file workspace.

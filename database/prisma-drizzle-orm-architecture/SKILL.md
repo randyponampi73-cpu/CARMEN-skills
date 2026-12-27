@@ -1,13 +1,13 @@
 ---
 name: prisma-drizzle-orm-architecture
-description: "Type-safe schema modeling, migrations, relational queries, N+1 elimination, and transaction patterns for Prisma and Drizzle ORM."
+description: "Type-safe schema modeling, migrations, relational queries, N+1 elimination, and transaction patterns for Prisma and Drizzle ORM. Use when working with prisma, drizzle, orm schema, schema.prisma."
 category: database
 version: 1.0.0
 tags: [prisma, drizzle, orm, typescript, migrations]
 frameworks: [prisma, drizzle, typescript, postgresql]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_command, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_command, run_tests, query_database, check_migrations, apply_patch, glob_files, update_requirement_checklist]
 permissions: [READ, WRITE, DATABASE, EXECUTE]
-triggers: ["prisma", "drizzle", "orm", "schema.prisma", "drizzle.config", "n+1"]
+triggers: [prisma, drizzle, orm schema, schema.prisma, drizzle.config]
 dependencies: []
 conflicts: []
 execution_mode: sequential
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires PostgreSQL (or project SQLite/MongoDB test instance) for live query and migration verification."
 ---
 
 ## Purpose
@@ -44,6 +45,12 @@ Read `prisma/schema.prisma` or `src/db/schema.ts`, `drizzle.config.ts`, and repo
 - `run_command`: Run ORM schema validation or migration diff checks inside the sandbox.
 - `run_tests`: Execute repository and migration tests to confirm schema and query integrity.
 
+- `query_database`: Execute safe read/schema inspection queries against the project database.
+- `check_migrations`: Inspect migration ordering, idempotency, and pending schema changes.
+- `apply_patch`: Update schema and migration files with minimal reversible diffs.
+- `glob_files`: Locate SQL migrations, ORM schemas, and seed files.
+- `update_requirement_checklist`: Confirm every constraint, index, and rollback requirement has evidence.
+
 ## Best Practices
 - Prefer Drizzle SQL-like joins or Prisma `include`/`select` with bounded `take` limits to prevent unbounded result sets.
 - Map ORM errors (unique constraint violation `23505`/`P2002`) into clean HTTP 409 responses.
@@ -68,16 +75,18 @@ Run integration tests against an isolated test DB/schema to verify constraints a
 - No N+1 queries or unsafe raw SQL interpolation.
 - Transactions wrap multi-step state mutations.
 
+- Run concrete verification: `npm run test:postgres`.
+
 ## Checklist
 - [ ] All mutations select/whitelist explicit input fields.
 - [ ] No N+1 queries or unsafe raw SQL interpolation.
 - [ ] Transactions wrap multi-step state mutations.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On migration or constraint errors, capture the exact SQLSTATE code, lock wait, or plan node via `query_database`; roll back failed transactions cleanly and fix migrations additively.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Never run destructive `DROP`/`TRUNCATE` against populated tables without explicit backup/approval, enforce tenant schema/RLS isolation, and block SQL injection with parameterized queries only.
 
 ## Examples
 - Design Drizzle PostgreSQL schema with composite indexes
@@ -89,3 +98,7 @@ await db.transaction(async (tx) => {
   await tx.insert(orderItems).values(items.map((i) => ({ orderId: order.id, sku: i.sku, qty: i.qty })));
 });
 ```
+
+## When NOT to use
+- Do not use for raw SQL index/plan analysis without ORM layers (use `/sql-optimization`).
+- Do not use for MongoDB document pipelines (use `/mongodb-nosql-modeling`).

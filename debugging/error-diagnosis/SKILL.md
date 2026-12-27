@@ -1,16 +1,18 @@
 ---
 name: error-diagnosis
-description: Mendiagnosis akar masalah error runtime, syntax, database, atau build secara sistematis berbasis log dan inspeksi kode.
+description: "Mendiagnosis akar masalah error runtime, syntax, database, atau build secara sistematis berbasis log dan inspeksi kode. Use when working with diagnosis error, stacktrace, kenapa error, exception."
 category: debugging
 version: 1.0.0
 tags: [debug, diagnosis, stacktrace, logs, error]
-tools: [read_logs, list_files, search_files, read_file, workspace_diff, validate_project]
+tools: [read_logs, list_files, search_files, read_file, workspace_diff, validate_project, lsp_diagnostics, lsp_navigate, apply_patch, git_action, run_lint, browser_action]
 permissions: [READ]
-triggers: [error, gagal, crash, stacktrace, diagnosis, kenapa error, exception]
+triggers: [diagnosis error, stacktrace, kenapa error, exception, crash analysis, gagal compile]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -36,8 +38,17 @@ Gunakan ketika aplikasi preview error, build gagal, query SQL bermasalah, atau p
 - `workspace_diff`: Mengidentifikasi perubahan terbaru yang berpotensi memicu bug.
 - `validate_project`: Memeriksa status `schema.sql`, `package.json`, dan `index.html`.
 
+- `lsp_diagnostics`: Pull exact compiler/type diagnostics without guessing line numbers.
+- `lsp_navigate`: Jump to definitions and call sites to trace root causes accurately.
+- `apply_patch`: Apply targeted minimal-diff bug fixes.
+- `git_action`: Inspect recent commits, status, and diffs to isolate regressions safely.
+- `run_lint`: Verify lint cleanliness after applying fixes.
+- `browser_action`: Reproduce and inspect runtime UI errors, console logs, and network failures.
+
 ## Verification
 - Akar masalah didukung langsung oleh kutipan log atau kode aktual dari workspace.
+
+- Run concrete verification: `npm run typecheck && npm run lint && npm test`.
 
 ## Failure handling
 - Jika log kosong, jalankan ulang perintah reproduksi yang aman atau periksa file entri utama (`index.html`, `server.ts`, `schema.sql`).

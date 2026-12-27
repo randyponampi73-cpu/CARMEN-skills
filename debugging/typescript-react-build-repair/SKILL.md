@@ -1,11 +1,11 @@
 ---
 name: typescript-react-build-repair
-description: "Systematic diagnosis and minimal-diff repair of TypeScript compiler errors, Vite/ESM/CJS bundling failures, React runtime/hydration crashes, and ESLint violations."
+description: "Systematic diagnosis and minimal-diff repair of TypeScript compiler errors, Vite/ESM/CJS bundling failures, React runtime/hydration crashes, and ESLint violations. Use when working with tsc error, typescript error, vite build failed, react crash."
 category: debugging
 version: 1.0.0
 tags: [typescript, react, vite, build-repair, debugging]
 frameworks: [typescript, react, vite]
-tools: [list_files, read_file, search_files, edit_file, build_project, run_tests, read_logs]
+tools: [list_files, read_file, search_files, edit_file, build_project, run_tests, read_logs, lsp_diagnostics, lsp_navigate, apply_patch, git_action, run_lint, browser_action]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["tsc error", "typescript error", "vite build failed", "react crash", "hydration error", "eslint error", "import error"]
 dependencies: []
@@ -44,6 +44,13 @@ Read exact compiler/bundler/browser error output, `tsconfig.json`, `vite.config.
 - `run_tests`: Execute affected frontend/shared unit tests to confirm zero regressions.
 - `read_logs`: Inspect build output and preview runtime errors for remaining diagnostics.
 
+- `lsp_diagnostics`: Pull exact compiler/type diagnostics without guessing line numbers.
+- `lsp_navigate`: Jump to definitions and call sites to trace root causes accurately.
+- `apply_patch`: Apply targeted minimal-diff bug fixes.
+- `git_action`: Inspect recent commits, status, and diffs to isolate regressions safely.
+- `run_lint`: Verify lint cleanliness after applying fixes.
+- `browser_action`: Reproduce and inspect runtime UI errors, console logs, and network failures.
+
 ## Best Practices
 - Keep shared frontend/backend utilities strictly runtime-neutral (`shared/` without `node:*` imports).
 - Check mismatched JSX prop types and union narrowing first on TS2322/TS2339 errors.
@@ -74,10 +81,10 @@ Run `npm run typecheck`, `npm run lint`, and `npm run build` after applying the 
 - [ ] Typecheck, lint, and production build all pass.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Never apply blind shotgun edits after a failed fix attempt; re-read compiler/runtime stack traces, compare against `git_action` diff, and restore via `rollback_checkpoint` if regressions stack up.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Never silence errors with empty catch blocks, remove or weaken authentication/CSRF/TLS checks, or skip failing assertions to mask root causes.
 
 ## Examples
 - Fix TS2322 union mismatch after enriching ProviderModel
@@ -89,3 +96,7 @@ function getContextLabel(maxContext: number | 'unknown'): string {
   return typeof maxContext === 'number' ? `${Math.round(maxContext / 1000)}k` : 'Unknown';
 }
 ```
+
+## When NOT to use
+- Do not use for SQL locks, PostgreSQL TLS errors, or server 5xx outages (use `/backend-database-network-diagnostics`).
+- Do not use for Python/Go/Rust compiler failures.

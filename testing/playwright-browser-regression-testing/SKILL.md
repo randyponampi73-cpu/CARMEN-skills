@@ -1,13 +1,13 @@
 ---
 name: playwright-browser-regression-testing
-description: "End-to-end browser testing with Playwright covering resilient semantic locators, visual layout checks, console/network error assertions, and responsive viewports."
+description: "End-to-end browser testing with Playwright covering resilient semantic locators, visual layout checks, console/network error assertions, and responsive viewports. Use when working with playwright, e2e browser, browser test, ui test."
 category: testing
 version: 1.0.0
 tags: [playwright, e2e, browser-testing, regression, qa]
 frameworks: [playwright, react, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, run_command]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, run_command, browser_action, verify_browser, background_process, lsp_diagnostics, apply_patch, run_lint]
 permissions: [READ, WRITE, EXECUTE]
-triggers: ["playwright", "e2e", "browser test", "ui test", "visual regression", "headless chromium"]
+triggers: [playwright, e2e browser, browser test, ui test, visual regression, headless chromium]
 dependencies: []
 conflicts: []
 execution_mode: sequential
@@ -17,6 +17,7 @@ provenance_origin: community-inspired
 source_repos: ["obra/superpowers", "anthropics/skills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Browser E2E tests require Playwright + Chromium installed in the environment."
 ---
 
 ## Purpose
@@ -43,6 +44,13 @@ Read `scripts/e2e.playwright.test.ts` (or `playwright.config.*`), `package.json`
 - `edit_file`: Stabilize locators, assert zero console/5xx errors, and verify real DOM state transitions.
 - `run_tests`: Run automated test suites to verify backend and frontend behavior.
 - `run_command`: Execute headless Chromium Playwright checks against the running dev server.
+
+- `browser_action`: Drive real Headless Chromium interactions, screenshots, console, and network assertions.
+- `verify_browser`: Run automated browser verification against live routes.
+- `background_process`: Boot app servers in background while running integration/E2E suites, then stop cleanly.
+- `lsp_diagnostics`: Ensure test suites and mocks strictly match production types.
+- `apply_patch`: Repair or expand test assertions minimally without weakening coverage.
+- `run_lint`: Ensure test code passes lint rules.
 
 ## Best Practices
 - Wait for explicit UI/network assertions (`expect(locator).toBeVisible()`) instead of `waitForTimeout`.
@@ -74,10 +82,10 @@ Run `npm run test:e2e` and verify clean exit with zero console errors or broken 
 - [ ] Semantic locators used without fixed sleeps.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Separate real production regressions from brittle mocks or stale assertions; inspect screenshots/console logs on flaky Playwright tests instead of adding arbitrary sleeps.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Run tests against isolated temporary databases/ports, never weaken or skip assertions to force green builds, and clean up spawned background processes after test runs.
 
 ## Examples
 - Add Playwright E2E regression test for model selector logos and theme toggle
@@ -89,3 +97,6 @@ const brokenImages = await page.evaluate(() =>
 );
 expect(brokenImages).toEqual([]);
 ```
+
+## When NOT to use
+- Do not use for fast pure-function unit tests without a browser (use `/vitest-jest-unit-integration-testing`).

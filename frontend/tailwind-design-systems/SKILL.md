@@ -1,11 +1,11 @@
 ---
 name: tailwind-design-systems
-description: "Tailwind CSS v4 design tokens, dark/light theme architecture, responsive grids, typographic hierarchy, and reusable accessible component primitives."
+description: "Tailwind CSS v4 design tokens, dark/light theme architecture, responsive grids, typographic hierarchy, and reusable accessible component primitives. Use when working with tailwind, design system, dark mode, theme tokens."
 category: frontend
 version: 1.0.0
 tags: [tailwind, css, design-system, theming, responsive]
 frameworks: [tailwind, react, vite]
-tools: [list_files, read_file, search_files, write_file, edit_file, build_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, build_project, browser_action, verify_browser, lsp_diagnostics, apply_patch, run_lint, background_process]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["tailwind", "design system", "dark mode", "theme tokens", "css architecture", "styling"]
 dependencies: []
@@ -43,6 +43,13 @@ Read `src/index.css` (or global stylesheet), `package.json`, and existing shared
 - `edit_file`: Align components to single-accent CSS variables, accessible contrast, and clean spacing.
 - `build_project`: Compile Tailwind CSS and production bundle to confirm zero utility/CSS errors.
 
+- `browser_action`: Interact with live pages (click, fill, screenshot, console, network) to verify UI behavior.
+- `verify_browser`: Run automated browser smoke checks against rendered pages.
+- `lsp_diagnostics`: Verify JSX/TSX props, hooks, and strict TypeScript types.
+- `apply_patch`: Patch components and CSS tokens without disrupting unrelated UI.
+- `run_lint`: Verify React Hooks and accessibility lint rules.
+- `background_process`: Serve built frontend assets when verifying live rendering.
+
 ## Best Practices
 - Reference semantic tokens (`bg-[var(--surface)]`, `text-[var(--text)]`) instead of hardcoded hex values inside components.
 - Use `overflow-x-auto` containers around wide data tables rather than breaking viewport width.
@@ -67,16 +74,18 @@ Inspect both dark and light modes at desktop (1440px) and mobile (390px) viewpor
 - Zero horizontal scroll overflow on mobile (390px) and desktop (1440px).
 - Tabular numerals enabled on numeric columns and counters.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run build`.
+
 ## Checklist
 - [ ] Semantic tokens work cleanly in both dark and light themes.
 - [ ] Zero horizontal scroll overflow on mobile (390px) and desktop (1440px).
 - [ ] Tabular numerals enabled on numeric columns and counters.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On JSX/TSX compile errors, hydration mismatches, or blank screens, inspect `lsp_diagnostics` and Chromium console/network output via `browser_action` before patching state or styles.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Render user data via safe framework escaping (never raw `innerHTML`/`dangerouslySetInnerHTML` without sanitization), enforce WCAG contrast/focus states, and keep secrets out of client bundles.
 
 ## Examples
 - Standardize Obsidian dark/light theme tokens across settings and tables
@@ -98,3 +107,7 @@ Inspect both dark and light modes at desktop (1440px) and mobile (390px) viewpor
   --text-muted: #949CAE;
 }
 ```
+
+## When NOT to use
+- Do not use for non-UI backend workers or CLI scripts.
+- Do not use when debugging React state/effect race conditions unrelated to styling (use `/typescript-react-build-repair`).

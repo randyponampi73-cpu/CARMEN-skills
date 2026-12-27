@@ -1,16 +1,18 @@
 ---
 name: backend-development
-description: Membangun REST API, validasi input, abstraksi database SQLite/PostgreSQL, dan penanganan error backend yang kokoh.
+description: "Membangun REST API, validasi input, abstraksi database SQLite/PostgreSQL, dan penanganan error backend yang kokoh. Gunakan saat mengerjakan tugas terkait backend api, endpoint baru, express route, rest endpoint."
 category: development
 version: 1.0.0
 tags: [backend, api, express, rest, validation, server]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, validate_project, read_logs]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, validate_project, read_logs, glob_files, apply_patch, delete_file, install_dependencies, lsp_diagnostics, run_lint, todo_manage, update_requirement_checklist]
 permissions: [READ, WRITE, EXECUTE, DATABASE]
-triggers: [backend, api, endpoint, route, express, server, rest, middleware]
+triggers: [backend api, endpoint baru, express route, rest endpoint, server logic, api handler]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project, run_tests]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -35,6 +37,15 @@ Gunakan ketika membangun server Node/Express, endpoint CRUD API, autentikasi ses
 - `write_file` / `edit_file`: Menambah atau memperbarui endpoint server.
 - `validate_project`: Memvalidasi integritas `schema.sql` dan tidak adanya secret bocor.
 - `run_tests`: Menguji endpoint dan kasus gagal.
+
+- `glob_files`: Survey project structure quickly before designing edits.
+- `apply_patch`: Prefer compact targeted patches over rewriting existing files.
+- `delete_file`: Remove obsolete scratch or dead files explicitly when safe and requested.
+- `install_dependencies`: Install missing packages before building or running tests.
+- `lsp_diagnostics`: Validate TypeScript symbols and imports right after edits.
+- `run_lint`: Run ESLint/project linter before claiming completion.
+- `todo_manage`: Track multi-step implementation progress cleanly.
+- `update_requirement_checklist`: Verify every user requirement has concrete evidence.
 
 ## Verification
 - Endpoint memvalidasi input invalid (HTTP 400), menolak akses tidak sah (HTTP 401/403), dan memakai parameterized query.

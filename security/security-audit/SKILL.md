@@ -1,16 +1,18 @@
 ---
 name: security-audit
-description: Melakukan audit keamanan menyeluruh atas kode aplikasi (OWASP, autentikasi, otorisasi, SQLi, XSS, SSRF, path traversal, dan secret).
+description: "Melakukan audit keamanan menyeluruh atas kode aplikasi (OWASP, autentikasi, otorisasi, SQLi, XSS, SSRF, path traversal, dan secret). Gunakan saat mengerjakan tugas terkait security audit, audit keamanan, periksa keamanan, celah keamanan."
 category: security
 version: 1.0.0
 tags: [security, audit, owasp, xss, sqli, auth, ssrf]
-tools: [list_files, search_files, read_file, inspect_dependencies, validate_project, read_logs]
+tools: [list_files, search_files, read_file, inspect_dependencies, validate_project, read_logs, query_code_index, lsp_navigate, git_action, run_lint, spawn_subagent]
 permissions: [READ]
-triggers: [security audit, audit keamanan, periksa keamanan, owasp, celah keamanan]
+triggers: [security audit, audit keamanan, periksa keamanan, celah keamanan, owasp audit]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -35,9 +37,17 @@ Gunakan ketika pengguna meminta audit keamanan aplikasi, pemeriksaan risiko OWAS
 - `inspect_dependencies`: Mengaudit skrip `preinstall`/`postinstall` mencurigakan.
 - `validate_project`: Memeriksa kebocoran pola key dan integritas `schema.sql`.
 
+- `query_code_index`: Trace untrusted input sources across auth, upload, query, and SSRF sinks.
+- `lsp_navigate`: Follow middleware enforcement and role checks across all route files.
+- `git_action`: Check diffs and history boundaries to ensure no secret files are staged.
+- `run_lint`: Run static checks and security lint rules after hardening.
+- `spawn_subagent`: Run isolated adversarial review checks in a separate context.
+
 ## Verification
 - Laporan audit hanya memuat temuan terkonfirmasi dari pembacaan kode langsung lengkap dengan file dan baris.
 - Tidak ada kredensial sensitif yang ikut tercetak dalam laporan.
+
+- Jalankan perintah verifikasi nyata: `npm run test:security`.
 
 ## Failure handling
 - Jika file tertentu gagal dibaca atau biner, catat keterbatasan cakupan audit secara jujur.

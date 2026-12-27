@@ -1,16 +1,19 @@
 ---
 name: test-generation
-description: Menulis unit test dan integration test nyata berbasis Node test runner atau framework uji proyek tanpa mock palsu untuk logika inti.
+description: "Menulis unit test dan integration test nyata berbasis Node test runner atau framework uji proyek tanpa mock palsu untuk logika inti. Gunakan saat mengerjakan tugas terkait buat test, tulis test, tambah pengujian, generate tests."
 category: testing
 version: 1.0.0
 tags: [testing, unit-test, integration-test, assertions, node-test]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, validate_project, browser_action, verify_browser, background_process, lsp_diagnostics, apply_patch, run_lint]
 permissions: [READ, WRITE, EXECUTE]
-triggers: [buat test, tulis test, unit test, tambah pengujian, test coverage]
+triggers: [buat test, tulis test, tambah pengujian, generate tests]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [run_tests, validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Browser E2E tests require Playwright + Chromium installed in the environment."
 ---
 
 ## Purpose
@@ -33,6 +36,13 @@ Gunakan saat pengguna meminta penambahan pengujian otomatis untuk fungsi bisnis,
 - `write_file` / `edit_file`: Menulis berkas uji dan mengaktifkan skrip `"test"`.
 - `run_tests`: Menjalankan eksekusi test langsung di sandbox.
 - `validate_project`: Memastikan struktur proyek tetap valid.
+
+- `browser_action`: Drive real Headless Chromium interactions, screenshots, console, and network assertions.
+- `verify_browser`: Run automated browser verification against live routes.
+- `background_process`: Boot app servers in background while running integration/E2E suites, then stop cleanly.
+- `lsp_diagnostics`: Ensure test suites and mocks strictly match production types.
+- `apply_patch`: Repair or expand test assertions minimally without weakening coverage.
+- `run_lint`: Ensure test code passes lint rules.
 
 ## Verification
 - Seluruh kasus uji yang baru dibuat tereksekusi melalui `run_tests` dan lulus 100%.

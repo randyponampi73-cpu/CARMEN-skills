@@ -1,11 +1,11 @@
 ---
 name: background-jobs-queues-caching
-description: "Asynchronous job queues, idempotent workers, retry/backoff policies, dead-letter queues, cron scheduling, and cache invalidation patterns."
+description: "Asynchronous job queues, idempotent workers, retry/backoff policies, dead-letter queues, cron scheduling, and cache invalidation patterns. Use when working with queue, background job, worker, cron."
 category: backend
 version: 1.0.0
 tags: [queues, workers, cron, caching, idempotency, async]
 frameworks: [nodejs, redis, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, install_dependencies, apply_patch, background_process, lsp_diagnostics, run_lint, inspect_runtime]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["queue", "background job", "worker", "cron", "dead letter", "retry", "caching"]
 dependencies: []
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires the target language runtime toolchain in the sandbox or local Docker container."
 ---
 
 ## Purpose
@@ -43,6 +44,13 @@ Inspect existing server runtime, Redis/DB availability, job tables or queue libr
 - `edit_file`: Add retry jitter, dead-letter tracking, and cache invalidation on writes.
 - `run_tests`: Run concurrency and reliability tests to verify queue backpressure and recovery.
 
+- `install_dependencies`: Install required runtime packages following project permission policy.
+- `apply_patch`: Edit handlers, services, and workers with compact unified patches.
+- `background_process`: Start and manage backend servers or workers for live verification.
+- `lsp_diagnostics`: Catch type/import errors immediately after editing service modules.
+- `run_lint`: Run project linter across modified backend files.
+- `inspect_runtime`: Verify sandbox runtime toolchain, ports, and available services.
+
 ## Best Practices
 - Store minimal IDs in queue payloads and load fresh entity state inside the worker.
 - Emit structured job lifecycle metrics (queued, started, retried, failed, durationMs).
@@ -67,16 +75,18 @@ Simulate duplicate job execution and transient failure followed by retry success
 - Exponential backoff with jitter and max-attempts cap configured.
 - Workers drain cleanly on shutdown.
 
+- Run concrete verification: `go test -race ./...` / `cargo test` / `pytest` / `npm test`.
+
 ## Checklist
 - [ ] Jobs are idempotent under duplicate delivery.
 - [ ] Exponential backoff with jitter and max-attempts cap configured.
 - [ ] Workers drain cleanly on shutdown.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Inspect exact compiler/runtime stderr, exit code, port conflicts, and DB connection errors before patching; stop orphan background processes before re-running smoke tests.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Bind preview servers to loopback unless explicitly required, parameterize every SQL/DB query, enforce request timeouts and payload caps, and run untrusted code strictly inside the sandbox.
 
 ## Examples
 - Implement idempotent webhook delivery queue with DLQ
@@ -97,3 +107,7 @@ export async function runWithBackoff<T>(fn: () => Promise<T>, maxAttempts = 3): 
   throw lastErr;
 }
 ```
+
+## When NOT to use
+- Do not use for synchronous HTTP CRUD routes without async workers (use `/nodejs-express-fastify-architecture`).
+- Do not use solely for Redis cache eviction policies (use `/redis-caching-rate-limiting`).

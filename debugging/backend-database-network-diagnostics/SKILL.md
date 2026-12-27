@@ -1,11 +1,11 @@
 ---
 name: backend-database-network-diagnostics
-description: "Root-cause triage for HTTP 4xx/5xx failures, SQLite/PostgreSQL lock and constraint errors, CORS/proxy issues, SSE drops, and environment misconfigurations."
+description: "Root-cause triage for HTTP 4xx/5xx failures, SQLite/PostgreSQL lock and constraint errors, CORS/proxy issues, SSE drops, and environment misconfigurations. Use when working with 500 error, sqlite_busy, postgres error, cors error."
 category: debugging
 version: 1.0.0
 tags: [backend-debugging, database-errors, network, cors, diagnostics]
 frameworks: [nodejs, express, postgresql, sqlite]
-tools: [list_files, read_file, search_files, edit_file, read_logs, run_tests, run_command]
+tools: [list_files, read_file, search_files, edit_file, read_logs, run_tests, run_command, lsp_diagnostics, lsp_navigate, apply_patch, git_action, run_lint, browser_action]
 permissions: [READ, WRITE, EXECUTE, DATABASE]
 triggers: ["500 error", "sqlite_busy", "postgres error", "cors error", "econnrefused", "timeout", "network failure"]
 dependencies: []
@@ -44,6 +44,13 @@ Read server logs (`read_logs`), failing route handler, DB migration/query code, 
 - `run_tests`: Execute API integration and reliability tests to confirm the fault is resolved.
 - `run_command`: Run minimal diagnostic or reproduction commands inside the isolated sandbox.
 
+- `lsp_diagnostics`: Pull exact compiler/type diagnostics without guessing line numbers.
+- `lsp_navigate`: Jump to definitions and call sites to trace root causes accurately.
+- `apply_patch`: Apply targeted minimal-diff bug fixes.
+- `git_action`: Inspect recent commits, status, and diffs to isolate regressions safely.
+- `run_lint`: Verify lint cleanliness after applying fixes.
+- `browser_action`: Reproduce and inspect runtime UI errors, console logs, and network failures.
+
 ## Best Practices
 - Enable SQLite `WAL` mode and `busy_timeout` to prevent transient lock contention.
 - Ensure `/api/*` routes return JSON 404 rather than falling through to SPA `index.html`.
@@ -68,16 +75,18 @@ Verify fix with automated request/response tests covering both the original fail
 - Root cause fixed without relaxing auth/CORS/security.
 - Integration test verifies error no longer reproduces.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm test`.
+
 ## Checklist
 - [ ] Exact HTTP/DB error code captured from logs.
 - [ ] Root cause fixed without relaxing auth/CORS/security.
 - [ ] Integration test verifies error no longer reproduces.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Never apply blind shotgun edits after a failed fix attempt; re-read compiler/runtime stack traces, compare against `git_action` diff, and restore via `rollback_checkpoint` if regressions stack up.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Never silence errors with empty catch blocks, remove or weaken authentication/CSRF/TLS checks, or skip failing assertions to mask root causes.
 
 ## Examples
 - Diagnose and fix SQLite SQLITE_BUSY under concurrent writes
@@ -89,3 +98,7 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'API endpoint not found.' });
 });
 ```
+
+## When NOT to use
+- Do not use for pure React JSX/CSS compile errors (use `/typescript-react-build-repair`).
+- Do not use for designing new API contracts from scratch (use `/api-design`).

@@ -1,16 +1,18 @@
 ---
 name: secret-detection
-description: Mendeteksi kebocoran API key, token autentikasi, private key, atau password hardcoded di seluruh file workspace proyek.
+description: "Mendeteksi kebocoran API key, token autentikasi, private key, atau password hardcoded di seluruh file workspace proyek. Gunakan saat mengerjakan tugas terkait secret, api key bocor, credential, token hardcoded."
 category: security
 version: 1.0.0
 tags: [secrets, credentials, api-key, redaction, env]
-tools: [list_files, search_files, read_file, edit_file, write_file, validate_project]
+tools: [list_files, search_files, read_file, edit_file, write_file, validate_project, query_code_index, lsp_navigate, git_action, run_lint, spawn_subagent]
 permissions: [READ, WRITE]
 triggers: [secret, api key bocor, credential, token hardcoded, env example, leak]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -34,8 +36,16 @@ Gunakan sebelum berbagi/mengekspor proyek, saat `validate_project` mendeteksi po
 - `search_files` / `read_file`: Pemeriksaan manual konfigurasi berisiko.
 - `edit_file`: Penghapusan secret hardcoded dan pemindahan ke environment variable.
 
+- `query_code_index`: Trace untrusted input sources across auth, upload, query, and SSRF sinks.
+- `lsp_navigate`: Follow middleware enforcement and role checks across all route files.
+- `git_action`: Check diffs and history boundaries to ensure no secret files are staged.
+- `run_lint`: Run static checks and security lint rules after hardening.
+- `spawn_subagent`: Run isolated adversarial review checks in a separate context.
+
 ## Verification
 - `validate_project` lulus tanpa peringatan kebocoran API key.
+
+- Jalankan perintah verifikasi nyata: `npm run test:security`.
 
 ## Failure handling
 - Jika file biner/aset tidak dapat dipindai teksnya, catat secara eksplisit pada laporan.

@@ -1,16 +1,19 @@
 ---
 name: test-failure-analysis
-description: Menganalisis test yang gagal, membedakan bug kode vs test usang, dan memperbaiki akar masalah tanpa memalsukan assertion.
+description: "Menganalisis test yang gagal, membedakan bug kode vs test usang, dan memperbaiki akar masalah tanpa memalsukan assertion. Gunakan saat mengerjakan tugas terkait test gagal, test failure, assertion error, flaky test."
 category: testing
 version: 1.0.0
 tags: [test-failure, debugging, assertion, flaky, triage]
-tools: [run_tests, read_logs, read_file, search_files, edit_file, validate_project]
+tools: [run_tests, read_logs, read_file, search_files, edit_file, validate_project, browser_action, verify_browser, background_process, lsp_diagnostics, apply_patch, run_lint]
 permissions: [READ, WRITE, EXECUTE]
 triggers: [test gagal, test failure, assertion error, flaky test, gagal uji]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [run_tests, validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Browser E2E tests require Playwright + Chromium installed in the environment."
 ---
 
 ## Purpose
@@ -32,6 +35,13 @@ Gunakan ketika `npm test` atau perintah pengujian melaporkan kegagalan assertion
 - `run_tests`: Mereproduksi kegagalan dan memverifikasi perbaikan.
 - `read_file`: Membandingkan ekspektasi test dengan kode aktual.
 - `edit_file`: Memperbaiki bug di implementasi atau setup isolasi test yang keliru.
+
+- `browser_action`: Drive real Headless Chromium interactions, screenshots, console, and network assertions.
+- `verify_browser`: Run automated browser verification against live routes.
+- `background_process`: Boot app servers in background while running integration/E2E suites, then stop cleanly.
+- `lsp_diagnostics`: Ensure test suites and mocks strictly match production types.
+- `apply_patch`: Repair or expand test assertions minimally without weakening coverage.
+- `run_lint`: Ensure test code passes lint rules.
 
 ## Verification
 - Seluruh test suite kembali lulus pada eksekusi berulang (tidak flaky).

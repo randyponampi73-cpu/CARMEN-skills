@@ -1,16 +1,19 @@
 ---
 name: docker-management
-description: Mengelola Dockerfile, docker-compose.yml, .dockerignore, healthcheck, serta konfigurasi container non-root yang siap produksi.
+description: "Mengelola Dockerfile, docker-compose.yml, .dockerignore, healthcheck, serta konfigurasi container non-root yang siap produksi. Gunakan saat mengerjakan tugas terkait docker, dockerfile, docker-compose, container."
 category: devops
 version: 1.0.0
 tags: [docker, container, dockerfile, compose, non-root]
-tools: [list_files, read_file, write_file, edit_file, inspect_dependencies, validate_project, run_command]
+tools: [list_files, read_file, write_file, edit_file, inspect_dependencies, validate_project, run_command, inspect_runtime, background_process, glob_files, git_action, check_migrations]
 permissions: [READ, WRITE, EXECUTE]
 triggers: [docker, dockerfile, docker-compose, container, image, dockerignore]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Requires Docker/Compose or reverse-proxy CLI when executing live container/proxy checks."
 ---
 
 ## Purpose
@@ -32,6 +35,12 @@ Gunakan ketika membuat atau memperbarui `Dockerfile`, `docker-compose.yml`, `.do
 - `inspect_dependencies`: Memverifikasi kebutuhan paket build vs runtime.
 - `write_file` / `edit_file`: Menyusun `Dockerfile`, `docker-compose.yml`, dan `.dockerignore`.
 - `validate_project`: Memastikan tidak ada secret ikut tersimpan.
+
+- `inspect_runtime`: Inspect active container/sandbox isolation, ports, and installed binaries.
+- `background_process`: Start healthcheck/preview processes and verify graceful shutdown.
+- `glob_files`: Find Dockerfiles, compose manifests, CI workflows, and reverse-proxy configs.
+- `git_action`: Inspect repository state and commit/diff hygiene before release steps.
+- `check_migrations`: Verify database migration safety prior to deployment.
 
 ## Verification
 - `Dockerfile` tidak memuat secret hardcoded dan selaras dengan skrip di `package.json`.

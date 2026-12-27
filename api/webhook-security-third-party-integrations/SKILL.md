@@ -1,11 +1,11 @@
 ---
 name: webhook-security-third-party-integrations
-description: "Secure outbound and inbound third-party integrations: HMAC webhook signature verification, replay protection, timeouts, circuit breakers, and SSRF safety."
+description: "Secure outbound and inbound third-party integrations: HMAC webhook signature verification, replay protection, timeouts, circuit breakers, and SSRF safety. Use when working with webhook, hmac, stripe webhook, third-party api."
 category: api
 version: 1.0.0
 tags: [webhooks, hmac, integrations, resilience, ssrf]
 frameworks: [nodejs, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, lsp_diagnostics, lsp_navigate, apply_patch, background_process, run_lint]
 permissions: [READ, WRITE, NETWORK, EXECUTE]
 triggers: ["webhook", "hmac", "stripe webhook", "third-party api", "circuit breaker", "replay attack"]
 dependencies: []
@@ -43,6 +43,12 @@ Inspect raw body middleware, outbound fetch helpers (`safeOutboundFetch`), secre
 - `edit_file`: Enforce timing-safe HMAC checks, SSRF guards, and bounded backoff retries.
 - `run_tests`: Run integration and adversarial tests for forged signatures, replays, and upstream 5xx.
 
+- `lsp_diagnostics`: Ensure request/response schemas and handler signatures typecheck cleanly.
+- `lsp_navigate`: Trace route registration, middleware chains, and client SDK callers.
+- `apply_patch`: Apply minimal endpoint and contract patches without churning unrelated routes.
+- `background_process`: Run the API server in background during live SSE/WebSocket/webhook smoke tests.
+- `run_lint`: Lint route handlers and validation schemas.
+
 ## Best Practices
 - Acknowledge verified webhooks rapidly and offload heavy processing to async workers when possible.
 - Use separate signing secrets per environment (dev/staging/prod).
@@ -67,16 +73,18 @@ Write tests for valid signature, tampered body, expired timestamp, and duplicate
 - Replay timestamp tolerance and event-ID deduplication enforced.
 - Outbound fetches enforce timeouts, size caps, and SSRF guards.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run test:integration`.
+
 ## Checklist
 - [ ] Raw body preserved for constant-time HMAC verification.
 - [ ] Replay timestamp tolerance and event-ID deduplication enforced.
 - [ ] Outbound fetches enforce timeouts, size caps, and SSRF guards.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On 4xx/5xx mismatches or dropped stream connections, inspect exact HTTP status, schema validation payload, CORS/CSRF headers, and server logs before modifying handlers.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Validate and bound all request payloads, enforce auth/tenant checks on every endpoint, verify webhook signatures in constant time, and apply rate limits and idempotency keys on mutating calls.
 
 ## Examples
 - Implement HMAC-verified GitHub/Stripe webhook endpoint
@@ -90,3 +98,7 @@ export function verifyHmacSignature(rawBody: Buffer, signatureHex: string, secre
   return expected.length === received.length && crypto.timingSafeEqual(expected, received);
 }
 ```
+
+## When NOT to use
+- Do not use for internal session/OAuth login flows (use `/oauth2-oidc-jwt-session-security`).
+- Do not use for pure database schema modeling (use `/database-design`).

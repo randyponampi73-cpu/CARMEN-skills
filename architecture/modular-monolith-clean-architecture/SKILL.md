@@ -1,11 +1,11 @@
 ---
 name: modular-monolith-clean-architecture
-description: "Modular monolith, Clean Architecture, and Hexagonal (ports & adapters) design for maintainable full-stack TypeScript and multi-language codebases."
+description: "Modular monolith, Clean Architecture, and Hexagonal (ports & adapters) design for maintainable full-stack TypeScript and multi-language codebases. Use when working with modular monolith, clean architecture, hexagonal, ports and adapters."
 category: architecture
 version: 1.0.0
 tags: [modular-monolith, clean-architecture, hexagonal, architecture]
 frameworks: [typescript, nodejs, react]
-tools: [list_files, read_file, search_files, write_file, edit_file, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, validate_project, glob_files, query_code_index, lsp_navigate, todo_manage, ask_user, spawn_subagent, update_requirement_checklist]
 permissions: [READ, WRITE]
 triggers: ["modular monolith", "clean architecture", "hexagonal", "ports and adapters", "module boundaries", "layering"]
 dependencies: []
@@ -43,6 +43,14 @@ Inspect directory layout, module imports, shared types, database layer, and runt
 - `edit_file`: Refactor tight cross-module dependencies behind explicit boundary interfaces.
 - `validate_project`: Verify project structure, syntax, and configuration remain valid after refactoring.
 
+- `glob_files`: Map module directories and file counts quickly across large repositories.
+- `query_code_index`: Inspect symbol graph, imports, and cross-module dependencies.
+- `lsp_navigate`: Follow definitions and references across package boundaries.
+- `todo_manage`: Sequence architectural tasks with clear dependencies before editing.
+- `ask_user`: Clarify ambiguous trade-offs (persistence, scaling, auth) before committing to a design.
+- `spawn_subagent`: Run parallel explorer/reviewer subagents for multi-module assessments.
+- `update_requirement_checklist`: Record architectural constraints and verify each has evidence.
+
 ## Best Practices
 - Start with a well-structured modular monolith before paying microservices network overhead.
 - Use shared contract types (`shared/`) for request/response DTOs consumed by both frontend and backend.
@@ -67,16 +75,18 @@ Unit-test pure domain rules directly; test module boundaries with contract/integ
 - Pure business logic decoupled from HTTP and UI frameworks.
 - Authorization enforced consistently at service boundaries.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run build`.
+
 ## Checklist
 - [ ] No circular dependencies between domain modules.
 - [ ] Pure business logic decoupled from HTTP and UI frameworks.
 - [ ] Authorization enforced consistently at service boundaries.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- If a boundary refactor triggers circular imports or cross-module type failures, inspect the dependency graph with `query_code_index` / `lsp_navigate` and roll back speculative splits before re-scoping.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Preserve explicit tenant/auth boundaries across module seams, keep secrets out of shared configs/docs, and ask before introducing breaking public contract changes.
 
 ## Examples
 - Refactor coupled Express handlers into modular domain services
@@ -89,3 +99,7 @@ export interface ProjectRepository {
   save(project: Project): Promise<void>;
 }
 ```
+
+## When NOT to use
+- Do not use for tiny single-file scripts or static pages (use `/code-generation`).
+- Do not use when multi-service distributed messaging is strictly required (use `/microservices-event-driven-ddd`).

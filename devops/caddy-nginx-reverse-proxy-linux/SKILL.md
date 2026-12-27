@@ -1,11 +1,11 @@
 ---
 name: caddy-nginx-reverse-proxy-linux
-description: "Reverse proxy engineering for Caddy and Nginx (automatic TLS, SSE/WebSocket proxying, security headers, rate limits) and Linux systemd service hardening."
+description: "Reverse proxy engineering for Caddy and Nginx (automatic TLS, SSE/WebSocket proxying, security headers, rate limits) and Linux systemd service hardening. Use when working with caddy, caddyfile, nginx, reverse proxy."
 category: devops
 version: 1.0.0
 tags: [caddy, nginx, reverse-proxy, tls, linux, systemd]
 frameworks: [caddy, nginx, linux]
-tools: [list_files, read_file, search_files, write_file, edit_file, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, validate_project, inspect_runtime, background_process, glob_files, git_action, check_migrations]
 permissions: [READ, WRITE, DEPLOY]
 triggers: ["caddy", "caddyfile", "nginx", "reverse proxy", "tls", "ssl", "systemd", "linux hardening"]
 dependencies: []
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires Docker/Compose or reverse-proxy CLI when executing live container/proxy checks."
 ---
 
 ## Purpose
@@ -42,6 +43,12 @@ Read `Caddyfile`, `docker-compose.yml`, server port/trust-proxy settings, and SS
 - `write_file`: Author hardened proxy configs, seccomp profiles, or systemd/compose deployment files.
 - `edit_file`: Update reverse-proxy route matching, security headers, and streaming timeouts.
 - `validate_project`: Confirm workspace configs remain structurally valid after edits.
+
+- `inspect_runtime`: Inspect active container/sandbox isolation, ports, and installed binaries.
+- `background_process`: Start healthcheck/preview processes and verify graceful shutdown.
+- `glob_files`: Find Dockerfiles, compose manifests, CI workflows, and reverse-proxy configs.
+- `git_action`: Inspect repository state and commit/diff hygiene before release steps.
+- `check_migrations`: Verify database migration safety prior to deployment.
 
 ## Best Practices
 - Separate static asset caching rules (`/assets/*`, `/logos/*`) from dynamic `/api/*` no-store routes.
@@ -73,10 +80,10 @@ Validate Caddyfile/Nginx syntax and verify SSE streaming flushes chunks immediat
 - [ ] Express `trust proxy` matches actual proxy hop count.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Read exact container build logs, healthcheck stderr, and proxy config test output (`caddy validate`, `nginx -t`, `docker compose config`) before changing runtime configs.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Run containers as non-root where possible, keep secrets out of Docker layers and git commits, restrict exposed ports, and preserve TLS + trusted-proxy hardening.
 
 ## Examples
 - Harden Caddyfile for SSE streaming and security headers
@@ -95,3 +102,7 @@ app.example.com {
   }
 }
 ```
+
+## When NOT to use
+- Do not use for application-level React/Node business logic.
+- Do not use for managed serverless static hosting rewrites (use `/vercel-netlify-cloudflare-pages-release`).

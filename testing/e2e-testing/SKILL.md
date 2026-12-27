@@ -1,16 +1,19 @@
 ---
 name: e2e-testing
-description: Merancang dan memverifikasi alur uji end-to-end berbasis browser (Playwright/HTTP E2E) untuk fitur UI dan API lengkap.
+description: "Merancang dan memverifikasi alur uji end-to-end berbasis browser (Playwright/HTTP E2E) untuk fitur UI dan API lengkap. Gunakan saat mengerjakan tugas terkait end-to-end, uji alur, user journey test, smoke test flow."
 category: testing
 version: 1.0.0
 tags: [e2e, playwright, browser, integration, ui-flow]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, run_command, read_logs, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, run_command, read_logs, validate_project, browser_action, verify_browser, background_process, lsp_diagnostics, apply_patch, run_lint]
 permissions: [READ, WRITE, EXECUTE]
-triggers: [e2e, end-to-end, playwright, uji alur, browser test, ui test]
+triggers: [end-to-end, uji alur, user journey test, smoke test flow]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [run_tests, validate_project]
+license: MIT
+provenance_origin: carmen-builtin
+compatibility: "Browser E2E tests require Playwright + Chromium installed in the environment."
 ---
 
 ## Purpose
@@ -33,6 +36,13 @@ Gunakan saat memverifikasi alur login, pembuatan data, navigasi multi-layar, res
 - `write_file` / `edit_file`: Membuat skenario pengujian E2E.
 - `run_command` / `run_tests`: Menjalankan runner E2E.
 - `read_logs`: Menginspeksi error konsol atau network 4xx/5xx.
+
+- `browser_action`: Drive real Headless Chromium interactions, screenshots, console, and network assertions.
+- `verify_browser`: Run automated browser verification against live routes.
+- `background_process`: Boot app servers in background while running integration/E2E suites, then stop cleanly.
+- `lsp_diagnostics`: Ensure test suites and mocks strictly match production types.
+- `apply_patch`: Repair or expand test assertions minimally without weakening coverage.
+- `run_lint`: Ensure test code passes lint rules.
 
 ## Verification
 - Skenario E2E berjalan dengan hasil PASS atau status keterbatasan lingkungan (mis. browser belum terpasang) dilaporkan jujur sebagai NOT VERIFIED.

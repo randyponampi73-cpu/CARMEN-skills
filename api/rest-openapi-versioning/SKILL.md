@@ -1,13 +1,13 @@
 ---
 name: rest-openapi-versioning
-description: "RESTful HTTP contract design, OpenAPI 3.1 documentation, cursor pagination, idempotency keys, consistent error envelopes, and non-breaking API versioning."
+description: "RESTful HTTP contract design, OpenAPI 3.1 documentation, cursor pagination, idempotency keys, consistent error envelopes, and non-breaking API versioning. Use when working with openapi, swagger, rest api, api versioning."
 category: api
 version: 1.0.0
 tags: [rest, openapi, swagger, pagination, idempotency, api]
 frameworks: [nodejs, express, typescript]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_tests, lsp_diagnostics, lsp_navigate, apply_patch, background_process, run_lint]
 permissions: [READ, WRITE, EXECUTE]
-triggers: ["openapi", "swagger", "rest api", "api versioning", "cursor pagination", "idempotency key"]
+triggers: [openapi, swagger, rest api, api versioning, cursor pagination, idempotency key]
 dependencies: []
 conflicts: []
 execution_mode: parallel-safe
@@ -43,6 +43,12 @@ Inspect existing routes, request/response DTOs, auth headers, and API client wra
 - `edit_file`: Standardize HTTP status codes, versioned paths, and structured validation errors.
 - `run_tests`: Run API contract and HTTP integration tests verifying request/response envelopes.
 
+- `lsp_diagnostics`: Ensure request/response schemas and handler signatures typecheck cleanly.
+- `lsp_navigate`: Trace route registration, middleware chains, and client SDK callers.
+- `apply_patch`: Apply minimal endpoint and contract patches without churning unrelated routes.
+- `background_process`: Run the API server in background during live SSE/WebSocket/webhook smoke tests.
+- `run_lint`: Lint route handlers and validation schemas.
+
 ## Best Practices
 - Return `ETag` / `Cache-Control` headers on immutable or read-heavy GET endpoints.
 - Document every request schema, response status, and auth requirement in OpenAPI YAML/JSON.
@@ -67,16 +73,18 @@ Validate response schemas, pagination boundaries, and 4xx error contracts in API
 - HTTP status codes and error envelopes are uniform.
 - Backward compatibility preserved for existing API consumers.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run test:integration`.
+
 ## Checklist
 - [ ] All list endpoints enforce bounded pagination.
 - [ ] HTTP status codes and error envelopes are uniform.
 - [ ] Backward compatibility preserved for existing API consumers.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On 4xx/5xx mismatches or dropped stream connections, inspect exact HTTP status, schema validation payload, CORS/CSRF headers, and server logs before modifying handlers.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Validate and bound all request payloads, enforce auth/tenant checks on every endpoint, verify webhook signatures in constant time, and apply rate limits and idempotency keys on mutating calls.
 
 ## Examples
 - Add cursor pagination and OpenAPI 3.1 schema for projects API
@@ -89,3 +97,7 @@ const items = await repo.listPage({ userId: req.user!.id, cursor: String(req.que
 const hasMore = items.length > limit;
 return res.json({ items: items.slice(0, limit), nextCursor: hasMore ? items[limit - 1].id : null });
 ```
+
+## When NOT to use
+- Do not use for real-time bidirectional sockets or GraphQL schemas (use `/graphql-websocket-sse-engineering`).
+- Do not use for early high-level system blueprints before API endpoints exist (use `/system-design`).

@@ -1,16 +1,18 @@
 ---
 name: performance-debugging
-description: Mengidentifikasi bottleneck performa, query lambat, loop mahal, memory leak, dan render berulang pada aplikasi web maupun backend.
+description: "Mengidentifikasi bottleneck performa, query lambat, loop mahal, memory leak, dan render berulang pada aplikasi web maupun backend. Gunakan saat mengerjakan tugas terkait lambat, performa, performance, bottleneck."
 category: debugging
 version: 1.0.0
 tags: [performance, latency, optimization, bottleneck, memory]
-tools: [list_files, read_file, search_files, edit_file, read_logs, run_tests, build_project]
+tools: [list_files, read_file, search_files, edit_file, read_logs, run_tests, build_project, lsp_diagnostics, lsp_navigate, apply_patch, git_action, run_lint, browser_action]
 permissions: [READ, WRITE, EXECUTE]
 triggers: [lambat, performa, performance, bottleneck, latency, berat, memory leak]
 dependencies: []
 conflicts: []
 execution_mode: sequential
 verification: [build_project, run_tests]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -34,9 +36,18 @@ Gunakan saat pengguna mengeluhkan UI terasa patah-patah, respons API lambat, pem
 - `edit_file`: Menerapkan perbaikan performa terfokus.
 - `run_tests` / `build_project`: Memastikan optimasi tidak merusak perilaku aplikasi.
 
+- `lsp_diagnostics`: Pull exact compiler/type diagnostics without guessing line numbers.
+- `lsp_navigate`: Jump to definitions and call sites to trace root causes accurately.
+- `apply_patch`: Apply targeted minimal-diff bug fixes.
+- `git_action`: Inspect recent commits, status, and diffs to isolate regressions safely.
+- `run_lint`: Verify lint cleanliness after applying fixes.
+- `browser_action`: Reproduce and inspect runtime UI errors, console logs, and network failures.
+
 ## Verification
 - Kompilasi dan pengujian lulus setelah optimasi diterapkan.
 - Perubahan performa dijelaskan berdasarkan kompleksitas atau jumlah query sebelum vs sesudah.
+
+- Jalankan perintah verifikasi nyata: `npm run typecheck && npm run lint && npm test`.
 
 ## Failure handling
 - Jika optimasi menimbulkan ketidakkonsistenan data atau error tipe, batalkan patch dan verifikasi kembali kontrak state.

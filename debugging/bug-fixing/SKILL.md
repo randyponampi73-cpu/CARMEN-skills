@@ -1,16 +1,18 @@
 ---
 name: bug-fixing
-description: Memperbaiki bug fungsional, syntax, dan kegagalan runtime dengan patch minimal serta verifikasi ulang hingga lulus.
+description: "Memperbaiki bug fungsional, syntax, dan kegagalan runtime dengan patch minimal serta verifikasi ulang hingga lulus. Gunakan saat mengerjakan tugas terkait fix bug, perbaiki bug, tidak jalan, rusak."
 category: debugging
 version: 1.0.0
 tags: [fix, bug, patch, repair, debug]
-tools: [read_logs, read_file, search_files, edit_file, validate_project, run_tests, build_project, rollback_checkpoint]
+tools: [read_logs, read_file, search_files, edit_file, validate_project, run_tests, build_project, rollback_checkpoint, lsp_diagnostics, lsp_navigate, apply_patch, git_action, run_lint, browser_action]
 permissions: [READ, WRITE, EXECUTE]
-triggers: [fix, perbaiki, bug, tidak jalan, rusak, broken, repair]
+triggers: [fix bug, perbaiki bug, tidak jalan, rusak, broken feature, repair bug]
 dependencies: [error-diagnosis]
 conflicts: []
 execution_mode: sequential
 verification: [validate_project, run_tests]
+license: MIT
+provenance_origin: carmen-builtin
 ---
 
 ## Purpose
@@ -34,8 +36,17 @@ Gunakan saat ada fitur rusak, error runtime, tombol tidak merespons, atau kegaga
 - `validate_project` / `run_tests` / `build_project`: Membuktikan error benar-benar hilang.
 - `rollback_checkpoint`: Pengaman jika patch justru memperburuk kondisi.
 
+- `lsp_diagnostics`: Pull exact compiler/type diagnostics without guessing line numbers.
+- `lsp_navigate`: Jump to definitions and call sites to trace root causes accurately.
+- `apply_patch`: Apply targeted minimal-diff bug fixes.
+- `git_action`: Inspect recent commits, status, and diffs to isolate regressions safely.
+- `run_lint`: Verify lint cleanliness after applying fixes.
+- `browser_action`: Reproduce and inspect runtime UI errors, console logs, and network failures.
+
 ## Verification
 - Error awal tidak muncul lagi pada `validate_project` maupun `run_tests` / `build_project`.
+
+- Jalankan perintah verifikasi nyata: `npm run typecheck && npm run lint && npm test`.
 
 ## Failure handling
 - Hentikan percobaan berulang yang identik bila gagal; baca ulang file terkait atau kembalikan ke checkpoint aman.

@@ -1,11 +1,11 @@
 ---
 name: react-typescript-engineering
-description: "Production React 18/19 and strict TypeScript architecture covering component composition, state boundaries, hooks correctness, error boundaries, and performance."
+description: "Production React 18/19 and strict TypeScript architecture covering component composition, state boundaries, hooks correctness, error boundaries, and performance. Use when working with react, tsx, component, useeffect."
 category: frontend
 version: 1.0.0
 tags: [react, typescript, hooks, state-management, spa]
 frameworks: [react, typescript, vite]
-tools: [list_files, read_file, search_files, write_file, edit_file, build_project, run_tests, validate_project]
+tools: [list_files, read_file, search_files, write_file, edit_file, build_project, run_tests, validate_project, browser_action, verify_browser, lsp_diagnostics, apply_patch, run_lint, background_process]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["react", "tsx", "component", "useeffect", "hooks", "typescript frontend", "state management"]
 dependencies: []
@@ -46,6 +46,13 @@ Read `package.json`, `tsconfig.json`, and existing component/type definitions to
 - `run_tests`: Execute unit tests for extracted pure UI/state logic.
 - `validate_project`: Confirm workspace HTML/package/runtime validation passes.
 
+- `browser_action`: Interact with live pages (click, fill, screenshot, console, network) to verify UI behavior.
+- `verify_browser`: Run automated browser smoke checks against rendered pages.
+- `lsp_diagnostics`: Verify JSX/TSX props, hooks, and strict TypeScript types.
+- `apply_patch`: Patch components and CSS tokens without disrupting unrelated UI.
+- `run_lint`: Verify React Hooks and accessibility lint rules.
+- `background_process`: Serve built frontend assets when verifying live rendering.
+
 ## Best Practices
 - Prefer composition (`children`, render slots) over deeply nested boolean prop matrices.
 - Use `AbortController` in `useEffect` data loaders to prevent race conditions and state updates on unmounted views.
@@ -76,10 +83,10 @@ Test pure state reducers and formatters with unit tests; verify critical form su
 - [ ] No derived state synchronized redundantly in `useEffect`.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On JSX/TSX compile errors, hydration mismatches, or blank screens, inspect `lsp_diagnostics` and Chromium console/network output via `browser_action` before patching state or styles.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Render user data via safe framework escaping (never raw `innerHTML`/`dangerouslySetInnerHTML` without sanitization), enforce WCAG contrast/focus states, and keep secrets out of client bundles.
 
 ## Examples
 - Refactor dashboard data grid into typed composable React hooks
@@ -101,3 +108,7 @@ export function useAbortableQuery<T>(loader: (signal: AbortSignal) => Promise<T>
   return state;
 }
 ```
+
+## When NOT to use
+- Do not use for Vue/Svelte projects (use `/vue-svelte-frontend-patterns`) or Expo mobile-only native modules (use `/expo-react-native-engineering`).
+- Do not use for backend-only SQL migrations (use `/migration-management`).

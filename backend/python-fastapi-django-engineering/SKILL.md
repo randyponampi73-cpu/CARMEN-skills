@@ -1,11 +1,11 @@
 ---
 name: python-fastapi-django-engineering
-description: "Production Python backend engineering with FastAPI (async, Pydantic v2, SQLAlchemy) and Django (ORM, DRF, migrations, security middleware)."
+description: "Production Python backend engineering with FastAPI (async, Pydantic v2, SQLAlchemy) and Django (ORM, DRF, migrations, security middleware). Use when working with python, fastapi, django, pydantic."
 category: backend
 version: 1.0.0
 tags: [python, fastapi, django, pydantic, sqlalchemy]
 frameworks: [python, fastapi, django]
-tools: [list_files, read_file, search_files, write_file, edit_file, run_command, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, run_command, run_tests, install_dependencies, apply_patch, background_process, lsp_diagnostics, run_lint, inspect_runtime]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["python", "fastapi", "django", "pydantic", "sqlalchemy", "pytest", "uvicorn"]
 dependencies: []
@@ -17,6 +17,7 @@ provenance_origin: carmen-builtin
 source_repos: ["agentskills/agentskills"]
 license: MIT
 researched_at: 2026-11-28
+compatibility: "Requires the target language runtime toolchain in the sandbox or local Docker container."
 ---
 
 ## Purpose
@@ -43,6 +44,13 @@ Read `pyproject.toml` or `requirements.txt`, app factory, settings module, and e
 - `edit_file`: Fix ORM prefetching, dependency injection scopes, and migration scripts.
 - `run_command`: Run Python type checks (`mypy`/`ruff`) or migration validation inside the sandbox.
 - `run_tests`: Execute `pytest` or Django test suites to verify endpoint and ORM behavior.
+
+- `install_dependencies`: Install required runtime packages following project permission policy.
+- `apply_patch`: Edit handlers, services, and workers with compact unified patches.
+- `background_process`: Start and manage backend servers or workers for live verification.
+- `lsp_diagnostics`: Catch type/import errors immediately after editing service modules.
+- `run_lint`: Run project linter across modified backend files.
+- `inspect_runtime`: Verify sandbox runtime toolchain, ports, and available services.
 
 ## Best Practices
 - Use dependency injection (`Depends`) for DB sessions, auth principals, and config objects.
@@ -74,10 +82,10 @@ Use `pytest` with transactional rollback fixtures and FastAPI `TestClient` / `ht
 - [ ] Migrations and `pytest` suite pass cleanly.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- Inspect exact compiler/runtime stderr, exit code, port conflicts, and DB connection errors before patching; stop orphan background processes before re-running smoke tests.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Bind preview servers to loopback unless explicitly required, parameterize every SQL/DB query, enforce request timeouts and payload caps, and run untrusted code strictly inside the sandbox.
 
 ## Examples
 - Create async FastAPI CRUD router with Pydantic v2 validation
@@ -94,3 +102,7 @@ class CreateTaskIn(BaseModel):
 async def create_task(payload: CreateTaskIn, user=Depends(get_current_user), db=Depends(get_db)):
     return await task_service.create(db, owner_id=user.id, title=payload.title.strip())
 ```
+
+## When NOT to use
+- Do not use for Node/TypeScript, Go, Rust, PHP, or .NET backends.
+- Do not use solely for React/CSS styling bugs (use `/frontend-design`).

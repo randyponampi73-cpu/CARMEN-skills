@@ -1,11 +1,11 @@
 ---
 name: vue-svelte-frontend-patterns
-description: "Modern Vue 3 Composition API (script setup, Pinia) and Svelte 5 runes engineering with strict TypeScript and Vite bundling."
+description: "Modern Vue 3 Composition API (script setup, Pinia) and Svelte 5 runes engineering with strict TypeScript and Vite bundling. Use when working with vue, vue3, pinia, svelte."
 category: frontend
 version: 1.0.0
 tags: [vue, svelte, vite, reactivity, frontend]
 frameworks: [vue, svelte, typescript, vite]
-tools: [list_files, read_file, search_files, write_file, edit_file, build_project, run_tests]
+tools: [list_files, read_file, search_files, write_file, edit_file, build_project, run_tests, browser_action, verify_browser, lsp_diagnostics, apply_patch, run_lint, background_process]
 permissions: [READ, WRITE, EXECUTE]
 triggers: ["vue", "vue3", "pinia", "svelte", "sveltekit", "runes", "composition api"]
 dependencies: []
@@ -44,6 +44,13 @@ Read `package.json`, `vite.config.*`, `tsconfig.json`, and existing `.vue` or `.
 - `build_project`: Run framework build to verify template compilation and type checking.
 - `run_tests`: Execute unit tests for composables, stores, and component behavior.
 
+- `browser_action`: Interact with live pages (click, fill, screenshot, console, network) to verify UI behavior.
+- `verify_browser`: Run automated browser smoke checks against rendered pages.
+- `lsp_diagnostics`: Verify JSX/TSX props, hooks, and strict TypeScript types.
+- `apply_patch`: Patch components and CSS tokens without disrupting unrelated UI.
+- `run_lint`: Verify React Hooks and accessibility lint rules.
+- `background_process`: Serve built frontend assets when verifying live rendering.
+
 ## Best Practices
 - Keep Pinia stores or Svelte reactive modules domain-scoped and serializable.
 - Use keyed `{#each items as item (item.id)}` or `:key="item.id"` on all dynamic lists.
@@ -68,16 +75,18 @@ Test reactive composables and stores independently and verify rendered output wi
 - All side effects clean up listeners/requests on unmount.
 - Framework type checker and Vite build pass cleanly.
 
+- Run concrete verification: `npm run typecheck && npm run lint && npm run build`.
+
 ## Checklist
 - [ ] Props, events, and slots are strictly typed.
 - [ ] All side effects clean up listeners/requests on unmount.
 - [ ] Framework type checker and Vite build pass cleanly.
 
 ## Failure handling
-- If verification fails, inspect exact compiler, test, or runtime logs before editing, apply a minimal targeted fix, and re-run the failing check. Roll back speculative changes if identical errors repeat.
+- On JSX/TSX compile errors, hydration mismatches, or blank screens, inspect `lsp_diagnostics` and Chromium console/network output via `browser_action` before patching state or styles.
 
 ## Safety constraints
-- Operate strictly within the workspace sandbox, enforce least-privilege permissions (never ADMIN), scrub secrets from logs, and always enforce authentication, authorization, and input validation on every boundary.
+- Render user data via safe framework escaping (never raw `innerHTML`/`dangerouslySetInnerHTML` without sanitization), enforce WCAG contrast/focus states, and keep secrets out of client bundles.
 
 ## Examples
 - Implement typed Pinia filter store in Vue 3
@@ -94,3 +103,7 @@ export function useResource<T>(fetcher: (signal: AbortSignal) => Promise<T>) {
   return { data };
 }
 ```
+
+## When NOT to use
+- Do not use for React/Next.js projects (use `/react-typescript-engineering` or `/nextjs-fullstack-architecture`).
+- Do not use for backend-only database queries.
